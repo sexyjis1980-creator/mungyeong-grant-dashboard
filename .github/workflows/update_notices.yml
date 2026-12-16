@@ -1,0 +1,66 @@
+name: 공고 자동 갱신
+
+on:
+  schedule:
+    - cron: "0 23 * * *"   # UTC 23:00 = 한국시간 오전 08:00
+  workflow_dispatch:        # Actions 탭에서 수동 실행
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: update-notices
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        if: github.event_name != 'push'
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: 공고 수집과 선별
+        if: github.event_name != 'push'
+        env:
+          DATA_GO_KR_API_KEY: ${{ secrets.DATA_GO_KR_API_KEY }}
+          BIZINFO_API_KEY: ${{ secrets.BIZINFO_API_KEY }}
+        run: |
+          pip install -r requirements.txt
+          python scripts/fetch_notices.py
+          python scripts/filter_and_score.py
+
+      - name: 변경된 데이터 커밋
+        if: github.event_name != 'push'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/notices.json
+          git diff --cached --quiet && exit 0
+          git commit -m "공고 데이터 갱신 $(TZ=Asia/Seoul date +%F)"
+          git pull --rebase
+          git push
+
+      # 봇이 올린 커밋은 다른 워크플로를 깨우지 않으므로 여기서 바로 배포한다.
+      - name: 배포할 파일 모으기
+        run: |
+          mkdir -p _site/data
+          cp index.html app.js styles.css _site/
+          cp data/notices.json _site/data/
+
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+      - id: deploy
+        uses: actions/deploy-pages@v5
