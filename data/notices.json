@@ -1,25 +1,25 @@
 {
  "meta": {
-  "generated_at": "2026-12-16T15:22:05+09:00",
+  "generated_at": "2026-12-17T08:30:17+09:00",
   "is_sample": false,
-  "collected_count": 1942,
+  "collected_count": 1916,
   "notice_count": 3,
   "sources": [
    {
     "id": "mungyeong_gosi",
     "name": "문경시청 고시·공고",
     "status": "ok",
-    "count": 414,
+    "count": 412,
     "message": "",
-    "last_success": "2026-12-16T15:22:05+09:00"
+    "last_success": "2026-12-17T08:30:17+09:00"
    },
    {
     "id": "mungyeong_news",
     "name": "문경시청 새소식(농업기술센터 포함)",
     "status": "ok",
-    "count": 100,
+    "count": 98,
     "message": "",
-    "last_success": "2026-12-16T15:22:05+09:00"
+    "last_success": "2026-12-17T08:30:17+09:00"
    },
    {
     "id": "gyeongbuk_gosi",
@@ -27,15 +27,15 @@
     "status": "ok",
     "count": 150,
     "message": "",
-    "last_success": "2026-12-16T15:22:05+09:00"
+    "last_success": "2026-12-17T08:30:17+09:00"
    },
    {
     "id": "gbfood",
     "name": "경북 농촌융복합산업(유통교육진흥원)",
     "status": "ok",
-    "count": 10,
+    "count": 9,
     "message": "",
-    "last_success": "2026-12-16T15:22:05+09:00"
+    "last_success": "2026-12-17T08:30:17+09:00"
    },
    {
     "id": "gepa",
@@ -43,7 +43,7 @@
     "status": "ok",
     "count": 4,
     "message": "",
-    "last_success": "2026-12-16T15:22:05+09:00"
+    "last_success": "2026-12-17T08:30:17+09:00"
    },
    {
     "id": "mafra",
@@ -51,7 +51,7 @@
     "status": "ok",
     "count": 80,
     "message": "",
-    "last_success": "2026-12-16T15:22:05+09:00"
+    "last_success": "2026-12-17T08:30:17+09:00"
    },
    {
     "id": "welchon",
@@ -59,7 +59,7 @@
     "status": "ok",
     "count": 1,
     "message": "",
-    "last_success": "2026-12-16T15:22:05+09:00"
+    "last_success": "2026-12-17T08:30:17+09:00"
    },
    {
     "id": "mcst",
@@ -67,15 +67,15 @@
     "status": "ok",
     "count": 40,
     "message": "",
-    "last_success": "2026-12-16T15:22:05+09:00"
+    "last_success": "2026-12-17T08:30:17+09:00"
    },
    {
     "id": "touraz",
     "name": "한국관광공사 투어라즈",
     "status": "ok",
-    "count": 5,
+    "count": 4,
     "message": "",
-    "last_success": "2026-12-16T15:22:05+09:00"
+    "last_success": "2026-12-17T08:30:17+09:00"
    },
    {
     "id": "mois",
@@ -83,7 +83,7 @@
     "status": "ok",
     "count": 80,
     "message": "",
-    "last_success": "2026-12-16T15:22:05+09:00"
+    "last_success": "2026-12-17T08:30:17+09:00"
    },
    {
     "id": "mss",
@@ -91,15 +91,15 @@
     "status": "ok",
     "count": 22,
     "message": "",
-    "last_success": "2026-12-16T15:22:05+09:00"
+    "last_success": "2026-12-17T08:30:17+09:00"
    },
    {
     "id": "bizinfo",
     "name": "기업마당",
     "status": "ok",
-    "count": 1036,
+    "count": 1016,
     "message": "",
-    "last_success": "2026-12-16T15:22:05+09:00"
+    "last_success": "2026-12-17T08:30:17+09:00"
    },
    {
     "id": "gov24",
@@ -154,7 +154,7 @@
    "ongoing": false,
    "is_sample": false,
    "first_seen": "2026-12-16",
-   "last_seen": "2026-12-16"
+   "last_seen": "2026-12-17"
   },
   {
    "id": "mungyeong_gosi-45490",
@@ -194,7 +194,7 @@
    "ongoing": false,
    "is_sample": false,
    "first_seen": "2026-12-16",
-   "last_seen": "2026-12-16"
+   "last_seen": "2026-12-17"
   },
   {
    "id": "mungyeong_news-220415",
@@ -234,7 +234,7 @@
    "ongoing": false,
    "is_sample": false,
    "first_seen": "2026-12-16",
-   "last_seen": "2026-12-16"
+   "last_seen": "2026-12-17"
   }
  ]
 }
