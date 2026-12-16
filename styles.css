@@ -1,0 +1,136 @@
+/* Tailwind로 표현하기 번거로운 공용 부품과 인쇄(보고서) 스타일 */
+
+:root {
+  --omija: #a3123f;
+  --ink: #1c2430;
+  --line: #c3cad5;
+}
+
+body {
+  font-family: "Pretendard Variable", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+:focus-visible {
+  outline: 2px solid var(--omija);
+  outline-offset: 2px;
+}
+
+.field {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background-color: #fff;
+  color: var(--ink);
+  font-size: 16px; /* 아이폰에서 입력 시 화면이 확대되지 않는 최소 크기 */
+}
+
+.field::placeholder { color: #5d6878; }
+
+.field-small {
+  min-height: 40px;
+  padding-block: 4px;
+  font-size: 14px;
+}
+
+.btn {
+  min-height: 40px;
+  padding: 6px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn:hover { border-color: var(--ink); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+#views { scrollbar-width: none; }
+
+.tab {
+  flex-shrink: 0;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-bottom: 3px solid transparent;
+  font-weight: 600;
+  color: #4a5565;
+  cursor: pointer;
+}
+
+.tab:focus-visible { outline-offset: -3px; }
+.tab[aria-pressed="true"] { border-color: var(--omija); color: var(--ink); }
+.tab-count { margin-left: 6px; font-weight: 400; font-variant-numeric: tabular-nums; }
+
+.chip {
+  min-height: 38px;
+  padding: 4px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.chip[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: #fff; }
+
+.tag {
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: #edf0f4;
+  font-size: 13px;
+}
+
+.star {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  margin: -8px -8px 0 0;
+  border-radius: 8px;
+  font-size: 24px;
+  line-height: 1;
+  color: #5d6878;
+  cursor: pointer;
+}
+
+.star[aria-pressed="true"] { color: var(--omija); }
+
+.deadline { font-weight: 700; font-variant-numeric: tabular-nums; }
+.deadline-urgent { padding: 2px 8px; border-radius: 4px; background: var(--omija); color: #fff; }
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  padding: 12px 18px;
+  border-radius: 8px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 14px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(-50%);
+  transition: opacity 0.15s, visibility 0.15s;
+}
+
+.toast.show { opacity: 1; visibility: visible; }
+
+.print-only { display: none; }
+
+@media print {
+  @page { size: A4 landscape; margin: 12mm; }
+  body { background: #fff; }
+  header, #count, .no-print { display: none !important; }
+  main { max-width: none !important; padding: 0 !important; }
+  .print-only { display: block; }
+  #report h1 { margin: 0 0 4px; font-size: 16pt; font-weight: 700; }
+  #report p { margin: 0 0 10px; font-size: 10pt; }
+  #report thead { display: table-header-group; }
+  #report tr { break-inside: avoid; }
+  #report th { white-space: nowrap; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
