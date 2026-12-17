@@ -1,25 +1,25 @@
 {
  "meta": {
-  "generated_at": "2026-12-17T08:30:17+09:00",
+  "generated_at": "2026-12-18T08:31:24+09:00",
   "is_sample": false,
-  "collected_count": 1916,
-  "notice_count": 3,
+  "collected_count": 1926,
+  "notice_count": 4,
   "sources": [
    {
     "id": "mungyeong_gosi",
     "name": "문경시청 고시·공고",
     "status": "ok",
-    "count": 412,
+    "count": 411,
     "message": "",
-    "last_success": "2026-12-17T08:30:17+09:00"
+    "last_success": "2026-12-18T08:31:24+09:00"
    },
    {
     "id": "mungyeong_news",
     "name": "문경시청 새소식(농업기술센터 포함)",
     "status": "ok",
-    "count": 98,
+    "count": 97,
     "message": "",
-    "last_success": "2026-12-17T08:30:17+09:00"
+    "last_success": "2026-12-18T08:31:24+09:00"
    },
    {
     "id": "gyeongbuk_gosi",
@@ -27,7 +27,7 @@
     "status": "ok",
     "count": 150,
     "message": "",
-    "last_success": "2026-12-17T08:30:17+09:00"
+    "last_success": "2026-12-18T08:31:24+09:00"
    },
    {
     "id": "gbfood",
@@ -35,15 +35,15 @@
     "status": "ok",
     "count": 9,
     "message": "",
-    "last_success": "2026-12-17T08:30:17+09:00"
+    "last_success": "2026-12-18T08:31:24+09:00"
    },
    {
     "id": "gepa",
     "name": "경북경제진흥원",
     "status": "ok",
-    "count": 4,
+    "count": 2,
     "message": "",
-    "last_success": "2026-12-17T08:30:17+09:00"
+    "last_success": "2026-12-18T08:31:24+09:00"
    },
    {
     "id": "mafra",
@@ -51,7 +51,7 @@
     "status": "ok",
     "count": 80,
     "message": "",
-    "last_success": "2026-12-17T08:30:17+09:00"
+    "last_success": "2026-12-18T08:31:24+09:00"
    },
    {
     "id": "welchon",
@@ -59,7 +59,7 @@
     "status": "ok",
     "count": 1,
     "message": "",
-    "last_success": "2026-12-17T08:30:17+09:00"
+    "last_success": "2026-12-18T08:31:24+09:00"
    },
    {
     "id": "mcst",
@@ -67,15 +67,15 @@
     "status": "ok",
     "count": 40,
     "message": "",
-    "last_success": "2026-12-17T08:30:17+09:00"
+    "last_success": "2026-12-18T08:31:24+09:00"
    },
    {
     "id": "touraz",
     "name": "한국관광공사 투어라즈",
     "status": "ok",
-    "count": 4,
+    "count": 5,
     "message": "",
-    "last_success": "2026-12-17T08:30:17+09:00"
+    "last_success": "2026-12-18T08:31:24+09:00"
    },
    {
     "id": "mois",
@@ -83,23 +83,23 @@
     "status": "ok",
     "count": 80,
     "message": "",
-    "last_success": "2026-12-17T08:30:17+09:00"
+    "last_success": "2026-12-18T08:31:24+09:00"
    },
    {
     "id": "mss",
     "name": "중소벤처기업부",
     "status": "ok",
-    "count": 22,
+    "count": 23,
     "message": "",
-    "last_success": "2026-12-17T08:30:17+09:00"
+    "last_success": "2026-12-18T08:31:24+09:00"
    },
    {
     "id": "bizinfo",
     "name": "기업마당",
     "status": "ok",
-    "count": 1016,
+    "count": 1028,
     "message": "",
-    "last_success": "2026-12-17T08:30:17+09:00"
+    "last_success": "2026-12-18T08:31:24+09:00"
    },
    {
     "id": "gov24",
@@ -154,7 +154,7 @@
    "ongoing": false,
    "is_sample": false,
    "first_seen": "2026-12-16",
-   "last_seen": "2026-12-17"
+   "last_seen": "2026-12-18"
   },
   {
    "id": "mungyeong_gosi-45490",
@@ -194,7 +194,7 @@
    "ongoing": false,
    "is_sample": false,
    "first_seen": "2026-12-16",
-   "last_seen": "2026-12-17"
+   "last_seen": "2026-12-18"
   },
   {
    "id": "mungyeong_news-220415",
@@ -234,7 +234,47 @@
    "ongoing": false,
    "is_sample": false,
    "first_seen": "2026-12-16",
-   "last_seen": "2026-12-17"
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "mafra-582643",
+   "source": "mafra",
+   "title": "2027년 예비농업인 역량강화 사업 교육기관 공모 공고",
+   "url": "https://www.mafra.go.kr/bbs/home/791/582643/artclView.do",
+   "agency": "농림축산식품부",
+   "department": "청년농육성정책팀",
+   "region_tier": 3,
+   "region": "중앙부처·전국",
+   "relevance_score": 43,
+   "categories": [
+    "인건비·운영지원"
+   ],
+   "keywords": [
+    "역량강화"
+   ],
+   "score_reasons": [
+    "관할 중앙부처·전국 +15",
+    "수요 키워드 +16",
+    "영농조합법인·농업경영체 대상 +12"
+   ],
+   "eligibility": "자격 확인 필요",
+   "summary": "2027년 예비농업인 역량강화 사업 교육기관 공모를 위해 붙임과 같이 공고합니다.",
+   "target": "만 18~39세로 농업경영체에 경영주·공동경영주로 등록되어 있지 않은 예비농업인 1,150명 □ (지원내용) 예비농업인 대상 역량진단–교육–밀착지원 서비스 제공",
+   "support": "예비농업인 대상 역량진단–교육–밀착지원 서비스 제공 ○ (역량진단) 예비농업인 개인별 경영·영농역량 수준을 진단하고, 진단 결과에 따라 맞춤형 교육 프로그램 제시",
+   "how_to_apply": "",
+   "amount": "",
+   "attachments": [
+    "2027년 예비농업인 역량강화 사업 교육기관 공모 공고.hwpx"
+   ],
+   "deadline_from_file": true,
+   "contact": "",
+   "posted_date": "2026-12-17",
+   "start_date": "2026-12-17",
+   "end_date": "2027-01-13",
+   "ongoing": false,
+   "is_sample": false,
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
   }
  ]
 }
