@@ -1,17 +1,17 @@
 {
  "meta": {
-  "generated_at": "2026-12-20T15:39:06+09:00",
+  "generated_at": "2026-12-21T08:41:38+09:00",
   "is_sample": false,
-  "collected_count": 2869,
+  "collected_count": 1511,
   "notice_count": 13,
   "sources": [
    {
     "id": "mungyeong_gosi",
     "name": "문경시청 고시·공고",
     "status": "ok",
-    "count": 403,
+    "count": 405,
     "message": "",
-    "last_success": "2026-12-20T15:39:06+09:00"
+    "last_success": "2026-12-21T08:41:38+09:00"
    },
    {
     "id": "mungyeong_news",
@@ -19,14 +19,14 @@
     "status": "ok",
     "count": 93,
     "message": "",
-    "last_success": "2026-12-20T15:39:06+09:00"
+    "last_success": "2026-12-21T08:41:38+09:00"
    },
    {
     "id": "gyeongbuk_gosi",
     "name": "경상북도청 고시·공고",
-    "status": "ok",
-    "count": 150,
-    "message": "",
+    "status": "error",
+    "count": 0,
+    "message": "접속 실패",
     "last_success": "2026-12-20T15:39:06+09:00"
    },
    {
@@ -35,7 +35,7 @@
     "status": "ok",
     "count": 9,
     "message": "",
-    "last_success": "2026-12-20T15:39:06+09:00"
+    "last_success": "2026-12-21T08:41:38+09:00"
    },
    {
     "id": "gepa",
@@ -43,14 +43,14 @@
     "status": "ok",
     "count": 2,
     "message": "",
-    "last_success": "2026-12-20T15:39:06+09:00"
+    "last_success": "2026-12-21T08:41:38+09:00"
    },
    {
     "id": "mafra",
     "name": "농림축산식품부",
-    "status": "ok",
-    "count": 80,
-    "message": "",
+    "status": "error",
+    "count": 0,
+    "message": "접속 실패",
     "last_success": "2026-12-20T15:39:06+09:00"
    },
    {
@@ -59,14 +59,14 @@
     "status": "ok",
     "count": 1,
     "message": "",
-    "last_success": "2026-12-20T15:39:06+09:00"
+    "last_success": "2026-12-21T08:41:38+09:00"
    },
    {
     "id": "mcst",
     "name": "문화체육관광부",
-    "status": "ok",
-    "count": 40,
-    "message": "",
+    "status": "error",
+    "count": 0,
+    "message": "접속 실패",
     "last_success": "2026-12-20T15:39:06+09:00"
    },
    {
@@ -75,30 +75,30 @@
     "status": "ok",
     "count": 5,
     "message": "",
-    "last_success": "2026-12-20T15:39:06+09:00"
+    "last_success": "2026-12-21T08:41:38+09:00"
    },
    {
     "id": "mois",
     "name": "행정안전부",
-    "status": "ok",
-    "count": 80,
-    "message": "",
+    "status": "error",
+    "count": 0,
+    "message": "접속 실패",
     "last_success": "2026-12-20T15:39:06+09:00"
    },
    {
     "id": "mss",
     "name": "중소벤처기업부",
-    "status": "ok",
-    "count": 23,
-    "message": "",
+    "status": "error",
+    "count": 0,
+    "message": "접속 실패",
     "last_success": "2026-12-20T15:39:06+09:00"
    },
    {
     "id": "bizinfo",
     "name": "기업마당",
-    "status": "ok",
-    "count": 987,
-    "message": "",
+    "status": "error",
+    "count": 0,
+    "message": "접속 실패",
     "last_success": "2026-12-20T15:39:06+09:00"
    },
    {
@@ -107,7 +107,7 @@
     "status": "ok",
     "count": 996,
     "message": "",
-    "last_success": "2026-12-20T15:39:06+09:00"
+    "last_success": "2026-12-21T08:41:38+09:00"
    }
   ]
  },
@@ -154,7 +154,7 @@
    "ongoing": false,
    "is_sample": false,
    "first_seen": "2026-12-16",
-   "last_seen": "2026-12-20"
+   "last_seen": "2026-12-21"
   },
   {
    "id": "mungyeong_gosi-45490",
@@ -183,9 +183,7 @@
    "support": "문경돌리네습지의 생태자원 보전 사업 - 교육 및 습지 네트워크 사업",
    "how_to_apply": "방문접수 또는 우편 접수 (전자우편 접수 포함) ※ 단, 접수마감일 근무기간 내(18:00까지) 도착분에 한함",
    "amount": "1억 7,500만원",
-   "attachments": [
-    "2027년 람사르습지도시 인증프로그램 지원사업 사업수행 단체 모집공고.hwpx"
-   ],
+   "attachments": [],
    "deadline_from_file": false,
    "contact": "054-550-6845",
    "posted_date": "2026-12-07",
@@ -194,7 +192,7 @@
    "ongoing": false,
    "is_sample": false,
    "first_seen": "2026-12-16",
-   "last_seen": "2026-12-20"
+   "last_seen": "2026-12-21"
   },
   {
    "id": "mungyeong_news-220415",
@@ -234,7 +232,7 @@
    "ongoing": false,
    "is_sample": false,
    "first_seen": "2026-12-16",
-   "last_seen": "2026-12-20"
+   "last_seen": "2026-12-21"
   },
   {
    "id": "gov24-154300000141",
@@ -272,7 +270,7 @@
    "ongoing": true,
    "is_sample": false,
    "first_seen": "2026-12-20",
-   "last_seen": "2026-12-20"
+   "last_seen": "2026-12-21"
   },
   {
    "id": "gov24-154300000160",
@@ -310,7 +308,7 @@
    "ongoing": true,
    "is_sample": false,
    "first_seen": "2026-12-20",
-   "last_seen": "2026-12-20"
+   "last_seen": "2026-12-21"
   },
   {
    "id": "gov24-154300000133",
@@ -348,7 +346,7 @@
    "ongoing": true,
    "is_sample": false,
    "first_seen": "2026-12-20",
-   "last_seen": "2026-12-20"
+   "last_seen": "2026-12-21"
   },
   {
    "id": "gov24-154300005043",
@@ -387,7 +385,7 @@
    "ongoing": true,
    "is_sample": false,
    "first_seen": "2026-12-20",
-   "last_seen": "2026-12-20"
+   "last_seen": "2026-12-21"
   },
   {
    "id": "gov24-154300000061",
@@ -425,7 +423,7 @@
    "ongoing": true,
    "is_sample": false,
    "first_seen": "2026-12-20",
-   "last_seen": "2026-12-20"
+   "last_seen": "2026-12-21"
   },
   {
    "id": "gov24-174000000055",
@@ -464,7 +462,7 @@
    "ongoing": true,
    "is_sample": false,
    "first_seen": "2026-12-20",
-   "last_seen": "2026-12-20"
+   "last_seen": "2026-12-21"
   },
   {
    "id": "mafra-582643",
@@ -542,7 +540,7 @@
    "ongoing": true,
    "is_sample": false,
    "first_seen": "2026-12-20",
-   "last_seen": "2026-12-20"
+   "last_seen": "2026-12-21"
   },
   {
    "id": "gov24-154300000056",
@@ -581,7 +579,7 @@
    "ongoing": true,
    "is_sample": false,
    "first_seen": "2026-12-20",
-   "last_seen": "2026-12-20"
+   "last_seen": "2026-12-21"
   },
   {
    "id": "gov24-154300000055",
@@ -620,7 +618,7 @@
    "ongoing": true,
    "is_sample": false,
    "first_seen": "2026-12-20",
-   "last_seen": "2026-12-20"
+   "last_seen": "2026-12-21"
   }
  ]
 }
