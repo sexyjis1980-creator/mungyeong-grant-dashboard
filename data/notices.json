@@ -1,9 +1,9 @@
 {
  "meta": {
-  "generated_at": "2026-12-20T15:15:07+09:00",
+  "generated_at": "2026-12-20T15:28:22+09:00",
   "is_sample": false,
   "collected_count": 2869,
-  "notice_count": 23,
+  "notice_count": 14,
   "sources": [
    {
     "id": "mungyeong_gosi",
@@ -11,7 +11,7 @@
     "status": "ok",
     "count": 403,
     "message": "",
-    "last_success": "2026-12-20T15:15:07+09:00"
+    "last_success": "2026-12-20T15:28:22+09:00"
    },
    {
     "id": "mungyeong_news",
@@ -19,7 +19,7 @@
     "status": "ok",
     "count": 93,
     "message": "",
-    "last_success": "2026-12-20T15:15:07+09:00"
+    "last_success": "2026-12-20T15:28:22+09:00"
    },
    {
     "id": "gyeongbuk_gosi",
@@ -27,7 +27,7 @@
     "status": "ok",
     "count": 150,
     "message": "",
-    "last_success": "2026-12-20T15:15:07+09:00"
+    "last_success": "2026-12-20T15:28:22+09:00"
    },
    {
     "id": "gbfood",
@@ -35,7 +35,7 @@
     "status": "ok",
     "count": 9,
     "message": "",
-    "last_success": "2026-12-20T15:15:07+09:00"
+    "last_success": "2026-12-20T15:28:22+09:00"
    },
    {
     "id": "gepa",
@@ -43,7 +43,7 @@
     "status": "ok",
     "count": 2,
     "message": "",
-    "last_success": "2026-12-20T15:15:07+09:00"
+    "last_success": "2026-12-20T15:28:22+09:00"
    },
    {
     "id": "mafra",
@@ -51,7 +51,7 @@
     "status": "ok",
     "count": 80,
     "message": "",
-    "last_success": "2026-12-20T15:15:07+09:00"
+    "last_success": "2026-12-20T15:28:22+09:00"
    },
    {
     "id": "welchon",
@@ -59,7 +59,7 @@
     "status": "ok",
     "count": 1,
     "message": "",
-    "last_success": "2026-12-20T15:15:07+09:00"
+    "last_success": "2026-12-20T15:28:22+09:00"
    },
    {
     "id": "mcst",
@@ -67,7 +67,7 @@
     "status": "ok",
     "count": 40,
     "message": "",
-    "last_success": "2026-12-20T15:15:07+09:00"
+    "last_success": "2026-12-20T15:28:22+09:00"
    },
    {
     "id": "touraz",
@@ -75,7 +75,7 @@
     "status": "ok",
     "count": 5,
     "message": "",
-    "last_success": "2026-12-20T15:15:07+09:00"
+    "last_success": "2026-12-20T15:28:22+09:00"
    },
    {
     "id": "mois",
@@ -83,7 +83,7 @@
     "status": "ok",
     "count": 80,
     "message": "",
-    "last_success": "2026-12-20T15:15:07+09:00"
+    "last_success": "2026-12-20T15:28:22+09:00"
    },
    {
     "id": "mss",
@@ -91,7 +91,7 @@
     "status": "ok",
     "count": 23,
     "message": "",
-    "last_success": "2026-12-20T15:15:07+09:00"
+    "last_success": "2026-12-20T15:28:22+09:00"
    },
    {
     "id": "bizinfo",
@@ -99,7 +99,7 @@
     "status": "ok",
     "count": 987,
     "message": "",
-    "last_success": "2026-12-20T15:15:07+09:00"
+    "last_success": "2026-12-20T15:28:22+09:00"
    },
    {
     "id": "gov24",
@@ -107,7 +107,7 @@
     "status": "ok",
     "count": 996,
     "message": "",
-    "last_success": "2026-12-20T15:15:07+09:00"
+    "last_success": "2026-12-20T15:28:22+09:00"
    }
   ]
  },
@@ -194,44 +194,6 @@
    "ongoing": false,
    "is_sample": false,
    "first_seen": "2026-12-16",
-   "last_seen": "2026-12-20"
-  },
-  {
-   "id": "gov24-506000000125",
-   "source": "gov24",
-   "title": "김천포도 택배전용 포장재 지원",
-   "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1005283&bnefType=all&svcId=506000000125",
-   "agency": "경상북도 김천시",
-   "department": "농촌지원과",
-   "region_tier": 2,
-   "region": "경상북도",
-   "relevance_score": 67,
-   "categories": [
-    "홍보·판로"
-   ],
-   "keywords": [
-    "포장재 지원"
-   ],
-   "score_reasons": [
-    "관할 경상북도 +25",
-    "수요 키워드 +30",
-    "영농조합법인·농업경영체 대상 +12"
-   ],
-   "eligibility": "자격 확인 필요",
-   "summary": "서비스목적요약: 김천포도영농조합법인 대상으로 택배전용 에어백 포장재 지원 전화문의: 농촌지원과/054-421-2555",
-   "target": "김천포도영농조합법인(비회원 농가 포함)",
-   "support": "김천포도 택배전용 에어백 포장재 지원(2kg,4kg 박스 및 에어백) - 김천포도영농조합법인을 주체로 택배시 파손율이 5% 이하로 검증된 신개념 에어백 포도 포장재 구입이 가능토록 유도하여, 구입을 희망하는 농가의 불편 해소 및 포도 품질개선",
-   "how_to_apply": "방문신청",
-   "amount": "",
-   "attachments": [],
-   "deadline_from_file": false,
-   "contact": "054-421-2555",
-   "posted_date": "2026-12-06",
-   "start_date": null,
-   "end_date": null,
-   "ongoing": true,
-   "is_sample": false,
-   "first_seen": "2026-12-20",
    "last_seen": "2026-12-20"
   },
   {
@@ -393,121 +355,6 @@
    "last_seen": "2026-12-20"
   },
   {
-   "id": "gov24-154300000110",
-   "source": "gov24",
-   "title": "밭작물공동경영체 육성 지원",
-   "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=727543&bnefType=all&svcId=154300000110",
-   "agency": "농림축산식품부",
-   "department": "원예산업과",
-   "region_tier": 3,
-   "region": "중앙부처·전국",
-   "relevance_score": 53,
-   "categories": [
-    "체험·관광상품"
-   ],
-   "keywords": [
-    "6차 산업"
-   ],
-   "score_reasons": [
-    "관할 중앙부처·전국 +15",
-    "수요 키워드 +26",
-    "영농조합법인·농업경영체 대상 +12"
-   ],
-   "eligibility": "자격 확인 필요",
-   "summary": "서비스목적요약: 공동경영체를 운영하는 농업법인,농협,협동조합에게 시설,장비,컨설팅등 지원 지원대상: ○ 지원대상 조직(사업시행주체) : 공동경영체를 조직하여 운영하는 농업법인(영농조합법인, 농업회사법인), 농협조직(지역농협, 품목농협, 조합공동사업법인), 협동조합(협동조합기본법 등)",
-   "target": "지원대상 조직(사업시행주체) : 공동경영체를 조직하여 운영하는 농업법인(영농조합법인, 농업회사법인), 농협조직(지역농협, 품목농협, 조합공동사업법인), 협동조합(협동조합기본법 등) - 생산농가와 단순 계약재배만 실시하고 생산지도‧감독 및 공동생산을 지원하지 않는 경우 지원 대상에서 제외",
-   "support": "역량강화 : 생산농가 조직화 교육 및 조직 결성, 컨설팅 비용 - 공동경영체 운영체계(공동경영체 운영위원회 설치, 제도ㆍ규약 마련 등) 수립, 생산역량혁신 계획수립(품종선택, 영농기술, 작부체계, 농기계공동운영, 경영비 절감 등)을 위한 컨설팅 및 교육(재배기술, 농기계 조작·관리, G…",
-   "how_to_apply": "방문신청",
-   "amount": "",
-   "attachments": [],
-   "deadline_from_file": false,
-   "contact": "044-201-2235",
-   "posted_date": "2026-11-04",
-   "start_date": null,
-   "end_date": null,
-   "ongoing": true,
-   "is_sample": false,
-   "first_seen": "2026-12-20",
-   "last_seen": "2026-12-20"
-  },
-  {
-   "id": "gov24-524000000143",
-   "source": "gov24",
-   "title": "사과원 고품질 과실생산기술 컨설팅(시범)",
-   "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1003590&bnefType=all&svcId=524000000143",
-   "agency": "경상북도 봉화군",
-   "department": "농업기술과",
-   "region_tier": 2,
-   "region": "경상북도",
-   "relevance_score": 53,
-   "categories": [
-    "인건비·운영지원"
-   ],
-   "keywords": [
-    "컨설팅"
-   ],
-   "score_reasons": [
-    "관할 경상북도 +25",
-    "수요 키워드 +16",
-    "영농조합법인·농업경영체 대상 +12"
-   ],
-   "eligibility": "자격 확인 필요",
-   "summary": "서비스목적요약: 과수재배 작목반 등에게 생산기술 컨설팅 및 친환경자재 지원 지원대상: ○ 봉화군 관내에 주민등록(법인주소지)을 두고 실제 거주하고 있는 과수재배 작목반, 영농조합법인 등",
-   "target": "봉화군 관내에 주민등록(법인주소지)을 두고 실제 거주하고 있는 과수재배 작목반, 영농조합법인 등",
-   "support": "과실생산기술 컨설팅 및 친환경자재 지원",
-   "how_to_apply": "방문신청",
-   "amount": "",
-   "attachments": [],
-   "deadline_from_file": false,
-   "contact": "054-679-6893",
-   "posted_date": "2026-08-04",
-   "start_date": null,
-   "end_date": null,
-   "ongoing": true,
-   "is_sample": false,
-   "first_seen": "2026-12-20",
-   "last_seen": "2026-12-20"
-  },
-  {
-   "id": "gov24-119200000077",
-   "source": "gov24",
-   "title": "천일염포장재지원",
-   "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=588354&bnefType=all&svcId=119200000077",
-   "agency": "해양수산부",
-   "department": "유통정책과",
-   "region_tier": 3,
-   "region": "중앙부처·전국",
-   "relevance_score": 53,
-   "categories": [
-    "홍보·판로"
-   ],
-   "keywords": [
-    "포장재지원",
-    "포장재 지원"
-   ],
-   "score_reasons": [
-    "관할 중앙부처·전국 +15",
-    "수요 키워드 +30",
-    "단체·법인 대상 가능 +8"
-   ],
-   "eligibility": "자격 확인 필요",
-   "summary": "서비스목적요약: 천일염 생산자, 협동조합 등을 대상으로 천일염포장재를 지원 지원대상: ○ (지원대상)지방자치단체, 공기업, 천일염 영농(어)조합법인, 농(어)업회사법인, 농업협동조합, 수산업협동조합, 천일염관련 협동조합, 개인 및 법인(천일염 생산자)",
-   "target": "(지원대상)지방자치단체, 공기업, 천일염 영농(어)조합법인, 농(어)업회사법인, 농업협동조합, 수산업협동조합, 천일염관련 협동조합, 개인 및 법인(천일염 생산자) ○ (제외대상) 영농(어)조합법인과 농(어)업회사법인 등 농수산업 관련 법인의 경우 설립 후 운영 실적이 1년 이하인 법인은…",
-   "support": "천일염포장재 지원(지원조건 : 국비 30%, 지방비 30%, 자담 40%)",
-   "how_to_apply": "방문신청",
-   "amount": "",
-   "attachments": [],
-   "deadline_from_file": false,
-   "contact": "",
-   "posted_date": "2026-11-02",
-   "start_date": null,
-   "end_date": null,
-   "ongoing": true,
-   "is_sample": false,
-   "first_seen": "2026-12-20",
-   "last_seen": "2026-12-20"
-  },
-  {
    "id": "gov24-154300000133",
    "source": "gov24",
    "title": "친환경 농산물 직거래 지원사업",
@@ -577,44 +424,6 @@
    "deadline_from_file": false,
    "contact": "",
    "posted_date": "2026-11-03",
-   "start_date": null,
-   "end_date": null,
-   "ongoing": true,
-   "is_sample": false,
-   "first_seen": "2026-12-20",
-   "last_seen": "2026-12-20"
-  },
-  {
-   "id": "gov24-B55396800001",
-   "source": "gov24",
-   "title": "어촌체험휴양마을 보험가입 지원",
-   "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2002240&bnefType=all&svcId=B55396800001",
-   "agency": "한국어촌어항공단",
-   "department": "한국어촌어항공단",
-   "region_tier": 0,
-   "region": "기타",
-   "relevance_score": 50,
-   "categories": [
-    "체험·관광상품"
-   ],
-   "keywords": [
-    "체험휴양"
-   ],
-   "score_reasons": [
-    "관할 기타 +0",
-    "수요 키워드 +30",
-    "농촌체험휴양마을이 직접 언급됨 +20"
-   ],
-   "eligibility": "신청 가능성 높음",
-   "summary": "서비스목적요약: 어촌체험휴양마을에 영업배상책임 및 건물화재보험 가입 지원 지원내용: 어촌체험휴양마을 대상 영업배상책임보험, 건물화재보험 가입 지원",
-   "target": "전국어촌체험휴양마을",
-   "support": "어촌체험휴양마을 대상 영업배상책임보험, 건물화재보험 가입 지원",
-   "how_to_apply": "신청불필요",
-   "amount": "",
-   "attachments": [],
-   "deadline_from_file": false,
-   "contact": "02-6098-0793",
-   "posted_date": "2026-10-28",
    "start_date": null,
    "end_date": null,
    "ongoing": true,
@@ -778,82 +587,6 @@
    "last_seen": "2026-12-20"
   },
   {
-   "id": "gov24-509000000101",
-   "source": "gov24",
-   "title": "산림소득지원사업",
-   "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1000711&bnefType=all&svcId=509000000101",
-   "agency": "경상북도 영주시",
-   "department": "산림과",
-   "region_tier": 2,
-   "region": "경상북도",
-   "relevance_score": 43,
-   "categories": [
-    "홍보·판로"
-   ],
-   "keywords": [
-    "포장재 지원"
-   ],
-   "score_reasons": [
-    "관할 경상북도 +25",
-    "수요 키워드 +10",
-    "단체·법인 대상 가능 +8"
-   ],
-   "eligibility": "자격 확인 필요",
-   "summary": "서비스목적요약: 임업인 등에게 임산물 묘목 구입, 임산물 포장재, 산양삼 종자 구입 지원 지원대상: ○ 임업인 등, 생산자단체",
-   "target": "임업인 등, 생산자단체",
-   "support": "임업인들에게 임가소득 증대를 위해 임산물 포장재 지원 ○ 임업인들에게 임가소득 증대를 위해 임산물 묘목 구입 지원",
-   "how_to_apply": "방문신청",
-   "amount": "",
-   "attachments": [],
-   "deadline_from_file": false,
-   "contact": "054-639-6862",
-   "posted_date": "2026-11-13",
-   "start_date": null,
-   "end_date": null,
-   "ongoing": true,
-   "is_sample": false,
-   "first_seen": "2026-12-20",
-   "last_seen": "2026-12-20"
-  },
-  {
-   "id": "gov24-154300000172",
-   "source": "gov24",
-   "title": "농가사료직거래활성화지원",
-   "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=580799&bnefType=all&svcId=154300000172",
-   "agency": "농림축산식품부",
-   "department": "축산환경자원과",
-   "region_tier": 3,
-   "region": "중앙부처·전국",
-   "relevance_score": 42,
-   "categories": [
-    "홍보·판로"
-   ],
-   "keywords": [
-    "직거래"
-   ],
-   "score_reasons": [
-    "관할 중앙부처·전국 +15",
-    "수요 키워드 +22",
-    "농촌·관광 분야 +5"
-   ],
-   "eligibility": "자격 불확실",
-   "summary": "서비스목적요약: 축산농가·법인에게 신규 사료구매 및 기존 외상금액 상환 지원 지원대상: ○ 축산업등록제에 참여한 축산농가 및 법인",
-   "target": "축산업등록제에 참여한 축산농가 및 법인 - 기존 사료구매 정책자금 대출자도 추가 지원 가능. 다만, 기존 대출금 상환 곤란",
-   "support": "농가당 지원한도 내에서 마리당 지원단가와 농가 사육마리수를 곱한 금액 지원",
-   "how_to_apply": "방문신청",
-   "amount": "",
-   "attachments": [],
-   "deadline_from_file": false,
-   "contact": "044-201-2360",
-   "posted_date": "2026-11-13",
-   "start_date": null,
-   "end_date": null,
-   "ongoing": true,
-   "is_sample": false,
-   "first_seen": "2026-12-20",
-   "last_seen": "2026-12-20"
-  },
-  {
    "id": "gov24-154300000056",
    "source": "gov24",
    "title": "농번기돌봄지원",
@@ -893,45 +626,6 @@
    "last_seen": "2026-12-20"
   },
   {
-   "id": "gov24-348000000233",
-   "source": "gov24",
-   "title": "농업에너지이용효율화(신재생에너지시설지원)",
-   "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=587953&bnefType=all&svcId=348000000233",
-   "agency": "농림축산식품부",
-   "department": "원예경영과",
-   "region_tier": 3,
-   "region": "중앙부처·전국",
-   "relevance_score": 41,
-   "categories": [
-    "시설·환경개선"
-   ],
-   "keywords": [
-    "공동이용시설",
-    "개보수"
-   ],
-   "score_reasons": [
-    "관할 중앙부처·전국 +15",
-    "수요 키워드 +14",
-    "영농조합법인·농업경영체 대상 +12"
-   ],
-   "eligibility": "자격 확인 필요",
-   "summary": "서비스목적요약: 농업인·농업법인 대상으로 신재생에너지시설 설치비 지원 지원대상: ○ 채소·화훼‧버섯류 재배 농업인‧농업법인‧생산자단체",
-   "target": "채소·화훼‧버섯류 재배 농업인‧농업법인‧생산자단체",
-   "support": "",
-   "how_to_apply": "방문신청",
-   "amount": "",
-   "attachments": [],
-   "deadline_from_file": false,
-   "contact": "044-201-2259",
-   "posted_date": "2026-11-06",
-   "start_date": null,
-   "end_date": null,
-   "ongoing": true,
-   "is_sample": false,
-   "first_seen": "2026-12-20",
-   "last_seen": "2026-12-20"
-  },
-  {
    "id": "gov24-154300000055",
    "source": "gov24",
    "title": "농촌아이돌봄지원",
@@ -963,44 +657,6 @@
    "deadline_from_file": false,
    "contact": "044-201-1797",
    "posted_date": "2026-11-13",
-   "start_date": null,
-   "end_date": null,
-   "ongoing": true,
-   "is_sample": false,
-   "first_seen": "2026-12-20",
-   "last_seen": "2026-12-20"
-  },
-  {
-   "id": "gov24-475000000091",
-   "source": "gov24",
-   "title": "임산물 상품화 지원",
-   "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999173&bnefType=all&svcId=475000000091",
-   "agency": "산림청",
-   "department": "사유림경영소득과",
-   "region_tier": 3,
-   "region": "중앙부처·전국",
-   "relevance_score": 37,
-   "categories": [
-    "홍보·판로"
-   ],
-   "keywords": [
-    "포장디자인"
-   ],
-   "score_reasons": [
-    "관할 중앙부처·전국 +15",
-    "수요 키워드 +10",
-    "영농조합법인·농업경영체 대상 +12"
-   ],
-   "eligibility": "자격 확인 필요",
-   "summary": "서비스목적요약: 임업인 등에게 임산물 포장디자인 개선 및 포장재 지원 지원대상: ○ 자격 : 임업인, 생산자단체(영농조합법인, 농업회사법인, 산림조합), 지리적표시등록단체(법인)",
-   "target": "자격 : 임업인, 생산자단체(영농조합법인, 농업회사법인, 산림조합), 지리적표시등록단체(법인)",
-   "support": "사업내용:임산물 표준규격출하 및 상품화촉진을 위한 포장디자인개선 및 내·외부포장재 지원",
-   "how_to_apply": "방문신청",
-   "amount": "5,000만원",
-   "attachments": [],
-   "deadline_from_file": false,
-   "contact": "",
-   "posted_date": "2026-07-31",
    "start_date": null,
    "end_date": null,
    "ongoing": true,
