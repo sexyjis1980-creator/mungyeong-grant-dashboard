@@ -1,9 +1,9 @@
 {
  "meta": {
-  "generated_at": "2026-12-20T15:28:22+09:00",
+  "generated_at": "2026-12-20T15:39:06+09:00",
   "is_sample": false,
   "collected_count": 2869,
-  "notice_count": 14,
+  "notice_count": 13,
   "sources": [
    {
     "id": "mungyeong_gosi",
@@ -11,7 +11,7 @@
     "status": "ok",
     "count": 403,
     "message": "",
-    "last_success": "2026-12-20T15:28:22+09:00"
+    "last_success": "2026-12-20T15:39:06+09:00"
    },
    {
     "id": "mungyeong_news",
@@ -19,7 +19,7 @@
     "status": "ok",
     "count": 93,
     "message": "",
-    "last_success": "2026-12-20T15:28:22+09:00"
+    "last_success": "2026-12-20T15:39:06+09:00"
    },
    {
     "id": "gyeongbuk_gosi",
@@ -27,7 +27,7 @@
     "status": "ok",
     "count": 150,
     "message": "",
-    "last_success": "2026-12-20T15:28:22+09:00"
+    "last_success": "2026-12-20T15:39:06+09:00"
    },
    {
     "id": "gbfood",
@@ -35,7 +35,7 @@
     "status": "ok",
     "count": 9,
     "message": "",
-    "last_success": "2026-12-20T15:28:22+09:00"
+    "last_success": "2026-12-20T15:39:06+09:00"
    },
    {
     "id": "gepa",
@@ -43,7 +43,7 @@
     "status": "ok",
     "count": 2,
     "message": "",
-    "last_success": "2026-12-20T15:28:22+09:00"
+    "last_success": "2026-12-20T15:39:06+09:00"
    },
    {
     "id": "mafra",
@@ -51,7 +51,7 @@
     "status": "ok",
     "count": 80,
     "message": "",
-    "last_success": "2026-12-20T15:28:22+09:00"
+    "last_success": "2026-12-20T15:39:06+09:00"
    },
    {
     "id": "welchon",
@@ -59,7 +59,7 @@
     "status": "ok",
     "count": 1,
     "message": "",
-    "last_success": "2026-12-20T15:28:22+09:00"
+    "last_success": "2026-12-20T15:39:06+09:00"
    },
    {
     "id": "mcst",
@@ -67,7 +67,7 @@
     "status": "ok",
     "count": 40,
     "message": "",
-    "last_success": "2026-12-20T15:28:22+09:00"
+    "last_success": "2026-12-20T15:39:06+09:00"
    },
    {
     "id": "touraz",
@@ -75,7 +75,7 @@
     "status": "ok",
     "count": 5,
     "message": "",
-    "last_success": "2026-12-20T15:28:22+09:00"
+    "last_success": "2026-12-20T15:39:06+09:00"
    },
    {
     "id": "mois",
@@ -83,7 +83,7 @@
     "status": "ok",
     "count": 80,
     "message": "",
-    "last_success": "2026-12-20T15:28:22+09:00"
+    "last_success": "2026-12-20T15:39:06+09:00"
    },
    {
     "id": "mss",
@@ -91,7 +91,7 @@
     "status": "ok",
     "count": 23,
     "message": "",
-    "last_success": "2026-12-20T15:28:22+09:00"
+    "last_success": "2026-12-20T15:39:06+09:00"
    },
    {
     "id": "bizinfo",
@@ -99,7 +99,7 @@
     "status": "ok",
     "count": 987,
     "message": "",
-    "last_success": "2026-12-20T15:28:22+09:00"
+    "last_success": "2026-12-20T15:39:06+09:00"
    },
    {
     "id": "gov24",
@@ -107,7 +107,7 @@
     "status": "ok",
     "count": 996,
     "message": "",
-    "last_success": "2026-12-20T15:28:22+09:00"
+    "last_success": "2026-12-20T15:39:06+09:00"
    }
   ]
  },
@@ -194,48 +194,6 @@
    "ongoing": false,
    "is_sample": false,
    "first_seen": "2026-12-16",
-   "last_seen": "2026-12-20"
-  },
-  {
-   "id": "gov24-SD0000003485",
-   "source": "gov24",
-   "title": "농업종합자금 지원 (원예, 축산, 가공사업 등)",
-   "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999097&bnefType=all&svcId=SD0000003485",
-   "agency": "농림축산식품부",
-   "department": "농업금융정책과",
-   "region_tier": 3,
-   "region": "중앙부처·전국",
-   "relevance_score": 67,
-   "categories": [
-    "시설·환경개선",
-    "체험·관광상품"
-   ],
-   "keywords": [
-    "농촌민박",
-    "개보수",
-    "농촌체험",
-    "농산물 가공"
-   ],
-   "score_reasons": [
-    "관할 중앙부처·전국 +15",
-    "수요 키워드 +32",
-    "농촌체험휴양마을이 직접 언급됨 +20"
-   ],
-   "eligibility": "신청 가능성 높음",
-   "summary": "서비스목적요약: 농업경영체 대상으로 운전자금, 시설자금, 개보수자금, 농기계자금 등 지원 지원대상: ○ (원예·축산 생산업) 원예, 축산물을 생산하는 농업경영체",
-   "target": "(원예·축산 생산업) 원예, 축산물을 생산하는 농업경영체 ○ (농산물 가공사업) 자가 또는 타인이 생산한 농산물을 가공(가공과 연계된 유통, 저장 포함)하는 농산물 가공사업자 중 다음에 해당하는 경우",
-   "support": "< 공통안내사항> - 이차보전 사업은 농협 등 금융기관 자체 자금을 재원으로 하여 사업 대상자에게 정책자금을 저금리로 대출하고, 금융기관에 기준금리와 대출금리의 차이(이자차액)를 정부예산으로 보전하는 사업입니다.",
-   "how_to_apply": "방문신청",
-   "amount": "60,000원",
-   "attachments": [],
-   "deadline_from_file": false,
-   "contact": "",
-   "posted_date": "2026-11-13",
-   "start_date": null,
-   "end_date": null,
-   "ongoing": true,
-   "is_sample": false,
-   "first_seen": "2026-12-20",
    "last_seen": "2026-12-20"
   },
   {
