@@ -119,6 +119,9 @@ def exclusion_reason(title: str, body: str = "") -> str | None:
     """제외 사유를 돌려준다. 신청 가능한 공고면 None."""
     if search(NOT_OPPORTUNITY, title) or search(r"결과(를|을)?\s[^\n]{0,25}(공고|알려|안내|발표|게시)", body[:250]):
         return "지원사업·공모가 아닌 행정 공고"
+    loan_pattern, loan_reason = EXCLUDE_TITLE[1]
+    if search(loan_pattern, title):  # 융자는 체험휴양마을이 대상이어도 갚아야 하는 돈이라 뺀다.
+        return loan_reason
     if names_our_village(title):
         return None
     for pattern, reason in EXCLUDE_TITLE:
