@@ -1,33 +1,33 @@
 {
  "meta": {
-  "generated_at": "2026-12-21T08:41:38+09:00",
+  "generated_at": "2026-12-22T08:32:20+09:00",
   "is_sample": false,
-  "collected_count": 1511,
-  "notice_count": 13,
+  "collected_count": 1894,
+  "notice_count": 14,
   "sources": [
    {
     "id": "mungyeong_gosi",
     "name": "문경시청 고시·공고",
     "status": "ok",
-    "count": 405,
+    "count": 411,
     "message": "",
-    "last_success": "2026-12-21T08:41:38+09:00"
+    "last_success": "2026-12-22T08:32:20+09:00"
    },
    {
     "id": "mungyeong_news",
     "name": "문경시청 새소식(농업기술센터 포함)",
     "status": "ok",
-    "count": 93,
+    "count": 95,
     "message": "",
-    "last_success": "2026-12-21T08:41:38+09:00"
+    "last_success": "2026-12-22T08:32:20+09:00"
    },
    {
     "id": "gyeongbuk_gosi",
     "name": "경상북도청 고시·공고",
-    "status": "error",
-    "count": 0,
-    "message": "접속 실패",
-    "last_success": "2026-12-20T15:39:06+09:00"
+    "status": "ok",
+    "count": 150,
+    "message": "",
+    "last_success": "2026-12-22T08:32:20+09:00"
    },
    {
     "id": "gbfood",
@@ -35,7 +35,7 @@
     "status": "ok",
     "count": 9,
     "message": "",
-    "last_success": "2026-12-21T08:41:38+09:00"
+    "last_success": "2026-12-22T08:32:20+09:00"
    },
    {
     "id": "gepa",
@@ -43,15 +43,15 @@
     "status": "ok",
     "count": 2,
     "message": "",
-    "last_success": "2026-12-21T08:41:38+09:00"
+    "last_success": "2026-12-22T08:32:20+09:00"
    },
    {
     "id": "mafra",
     "name": "농림축산식품부",
-    "status": "error",
-    "count": 0,
-    "message": "접속 실패",
-    "last_success": "2026-12-20T15:39:06+09:00"
+    "status": "ok",
+    "count": 80,
+    "message": "",
+    "last_success": "2026-12-22T08:32:20+09:00"
    },
    {
     "id": "welchon",
@@ -59,39 +59,39 @@
     "status": "ok",
     "count": 1,
     "message": "",
-    "last_success": "2026-12-21T08:41:38+09:00"
+    "last_success": "2026-12-22T08:32:20+09:00"
    },
    {
     "id": "mcst",
     "name": "문화체육관광부",
-    "status": "error",
-    "count": 0,
-    "message": "접속 실패",
-    "last_success": "2026-12-20T15:39:06+09:00"
+    "status": "ok",
+    "count": 40,
+    "message": "",
+    "last_success": "2026-12-22T08:32:20+09:00"
    },
    {
     "id": "touraz",
     "name": "한국관광공사 투어라즈",
     "status": "ok",
-    "count": 5,
+    "count": 4,
     "message": "",
-    "last_success": "2026-12-21T08:41:38+09:00"
+    "last_success": "2026-12-22T08:32:20+09:00"
    },
    {
     "id": "mois",
     "name": "행정안전부",
-    "status": "error",
-    "count": 0,
-    "message": "접속 실패",
-    "last_success": "2026-12-20T15:39:06+09:00"
+    "status": "ok",
+    "count": 80,
+    "message": "",
+    "last_success": "2026-12-22T08:32:20+09:00"
    },
    {
     "id": "mss",
     "name": "중소벤처기업부",
-    "status": "error",
-    "count": 0,
-    "message": "접속 실패",
-    "last_success": "2026-12-20T15:39:06+09:00"
+    "status": "ok",
+    "count": 25,
+    "message": "",
+    "last_success": "2026-12-22T08:32:20+09:00"
    },
    {
     "id": "bizinfo",
@@ -105,9 +105,9 @@
     "id": "gov24",
     "name": "보조금24(공공데이터포털)",
     "status": "ok",
-    "count": 996,
+    "count": 997,
     "message": "",
-    "last_success": "2026-12-21T08:41:38+09:00"
+    "last_success": "2026-12-22T08:32:20+09:00"
    }
   ]
  },
@@ -154,7 +154,7 @@
    "ongoing": false,
    "is_sample": false,
    "first_seen": "2026-12-16",
-   "last_seen": "2026-12-21"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "mungyeong_gosi-45490",
@@ -183,7 +183,9 @@
    "support": "문경돌리네습지의 생태자원 보전 사업 - 교육 및 습지 네트워크 사업",
    "how_to_apply": "방문접수 또는 우편 접수 (전자우편 접수 포함) ※ 단, 접수마감일 근무기간 내(18:00까지) 도착분에 한함",
    "amount": "1억 7,500만원",
-   "attachments": [],
+   "attachments": [
+    "2027년 람사르습지도시 인증프로그램 지원사업 사업수행 단체 모집공고.hwpx"
+   ],
    "deadline_from_file": false,
    "contact": "054-550-6845",
    "posted_date": "2026-12-07",
@@ -192,7 +194,7 @@
    "ongoing": false,
    "is_sample": false,
    "first_seen": "2026-12-16",
-   "last_seen": "2026-12-21"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "mungyeong_news-220415",
@@ -232,7 +234,47 @@
    "ongoing": false,
    "is_sample": false,
    "first_seen": "2026-12-16",
-   "last_seen": "2026-12-21"
+   "last_seen": "2026-12-22"
+  },
+  {
+   "id": "gyeongbuk_gosi-1658380",
+   "source": "gyeongbuk_gosi",
+   "title": "경상북도 농촌공간광역지원기관 지정 공고",
+   "url": "https://www.gb.go.kr/page/10109/67.do?importUrl=%2Fboard%2Fview.do&pageDtlOrdrNo=1&boardMngNo=71&boardNo=1658380",
+   "agency": "경상북도청",
+   "department": "농업대전환과",
+   "region_tier": 2,
+   "region": "경상북도",
+   "relevance_score": 60,
+   "categories": [
+    "시설·환경개선"
+   ],
+   "keywords": [
+    "농촌공간"
+   ],
+   "score_reasons": [
+    "관할 경상북도 +25",
+    "수요 키워드 +30",
+    "농촌·관광 분야 +5"
+   ],
+   "eligibility": "자격 불확실",
+   "summary": "「농촌공간 재구조화 및 재생지원에 관한 법률」제35조 제2항 및 같은 법 시행령 제21조 제4항, 「2026년 농촌공간계획 수립체계 지원사업 시행지침(농림축산식품부)」에 따라 경상북도 농촌공간광역지원기관 지정으로 지정하여 다음과 같이 공고합니다. 소재지 : 경상북도 경산시 대학로 280, 1층(대동)",
+   "target": "",
+   "support": "",
+   "how_to_apply": "",
+   "amount": "",
+   "attachments": [
+    "경상북도 농촌공간광역지원기관 공고.pdf"
+   ],
+   "deadline_from_file": false,
+   "contact": "054-880-3397",
+   "posted_date": "2026-12-21",
+   "start_date": null,
+   "end_date": null,
+   "ongoing": false,
+   "is_sample": false,
+   "first_seen": "2026-12-22",
+   "last_seen": "2026-12-22"
   },
   {
    "id": "gov24-154300000141",
@@ -270,7 +312,7 @@
    "ongoing": true,
    "is_sample": false,
    "first_seen": "2026-12-20",
-   "last_seen": "2026-12-21"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "gov24-154300000160",
@@ -308,7 +350,7 @@
    "ongoing": true,
    "is_sample": false,
    "first_seen": "2026-12-20",
-   "last_seen": "2026-12-21"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "gov24-154300000133",
@@ -346,7 +388,7 @@
    "ongoing": true,
    "is_sample": false,
    "first_seen": "2026-12-20",
-   "last_seen": "2026-12-21"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "gov24-154300005043",
@@ -385,7 +427,7 @@
    "ongoing": true,
    "is_sample": false,
    "first_seen": "2026-12-20",
-   "last_seen": "2026-12-21"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "gov24-154300000061",
@@ -423,7 +465,7 @@
    "ongoing": true,
    "is_sample": false,
    "first_seen": "2026-12-20",
-   "last_seen": "2026-12-21"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "gov24-174000000055",
@@ -462,7 +504,7 @@
    "ongoing": true,
    "is_sample": false,
    "first_seen": "2026-12-20",
-   "last_seen": "2026-12-21"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "mafra-582643",
@@ -502,7 +544,7 @@
    "ongoing": false,
    "is_sample": false,
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-20"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "gov24-154300000022",
@@ -540,7 +582,7 @@
    "ongoing": true,
    "is_sample": false,
    "first_seen": "2026-12-20",
-   "last_seen": "2026-12-21"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "gov24-154300000056",
@@ -579,7 +621,7 @@
    "ongoing": true,
    "is_sample": false,
    "first_seen": "2026-12-20",
-   "last_seen": "2026-12-21"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "gov24-154300000055",
@@ -618,7 +660,7 @@
    "ongoing": true,
    "is_sample": false,
    "first_seen": "2026-12-20",
-   "last_seen": "2026-12-21"
+   "last_seen": "2026-12-22"
   }
  ]
 }
