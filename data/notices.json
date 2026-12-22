@@ -1,17 +1,17 @@
 {
  "meta": {
-  "generated_at": "2026-12-22T08:32:20+09:00",
+  "generated_at": "2026-12-23T08:32:22+09:00",
   "is_sample": false,
-  "collected_count": 1894,
+  "collected_count": 1893,
   "notice_count": 14,
   "sources": [
    {
     "id": "mungyeong_gosi",
     "name": "문경시청 고시·공고",
     "status": "ok",
-    "count": 411,
+    "count": 410,
     "message": "",
-    "last_success": "2026-12-22T08:32:20+09:00"
+    "last_success": "2026-12-23T08:32:22+09:00"
    },
    {
     "id": "mungyeong_news",
@@ -19,7 +19,7 @@
     "status": "ok",
     "count": 95,
     "message": "",
-    "last_success": "2026-12-22T08:32:20+09:00"
+    "last_success": "2026-12-23T08:32:22+09:00"
    },
    {
     "id": "gyeongbuk_gosi",
@@ -27,15 +27,15 @@
     "status": "ok",
     "count": 150,
     "message": "",
-    "last_success": "2026-12-22T08:32:20+09:00"
+    "last_success": "2026-12-23T08:32:22+09:00"
    },
    {
     "id": "gbfood",
     "name": "경북 농촌융복합산업(유통교육진흥원)",
     "status": "ok",
-    "count": 9,
+    "count": 8,
     "message": "",
-    "last_success": "2026-12-22T08:32:20+09:00"
+    "last_success": "2026-12-23T08:32:22+09:00"
    },
    {
     "id": "gepa",
@@ -43,7 +43,7 @@
     "status": "ok",
     "count": 2,
     "message": "",
-    "last_success": "2026-12-22T08:32:20+09:00"
+    "last_success": "2026-12-23T08:32:22+09:00"
    },
    {
     "id": "mafra",
@@ -51,7 +51,7 @@
     "status": "ok",
     "count": 80,
     "message": "",
-    "last_success": "2026-12-22T08:32:20+09:00"
+    "last_success": "2026-12-23T08:32:22+09:00"
    },
    {
     "id": "welchon",
@@ -59,7 +59,7 @@
     "status": "ok",
     "count": 1,
     "message": "",
-    "last_success": "2026-12-22T08:32:20+09:00"
+    "last_success": "2026-12-23T08:32:22+09:00"
    },
    {
     "id": "mcst",
@@ -67,7 +67,7 @@
     "status": "ok",
     "count": 40,
     "message": "",
-    "last_success": "2026-12-22T08:32:20+09:00"
+    "last_success": "2026-12-23T08:32:22+09:00"
    },
    {
     "id": "touraz",
@@ -75,7 +75,7 @@
     "status": "ok",
     "count": 4,
     "message": "",
-    "last_success": "2026-12-22T08:32:20+09:00"
+    "last_success": "2026-12-23T08:32:22+09:00"
    },
    {
     "id": "mois",
@@ -83,15 +83,15 @@
     "status": "ok",
     "count": 80,
     "message": "",
-    "last_success": "2026-12-22T08:32:20+09:00"
+    "last_success": "2026-12-23T08:32:22+09:00"
    },
    {
     "id": "mss",
     "name": "중소벤처기업부",
     "status": "ok",
-    "count": 25,
+    "count": 26,
     "message": "",
-    "last_success": "2026-12-22T08:32:20+09:00"
+    "last_success": "2026-12-23T08:32:22+09:00"
    },
    {
     "id": "bizinfo",
@@ -107,7 +107,7 @@
     "status": "ok",
     "count": 997,
     "message": "",
-    "last_success": "2026-12-22T08:32:20+09:00"
+    "last_success": "2026-12-23T08:32:22+09:00"
    }
   ]
  },
@@ -154,7 +154,7 @@
    "ongoing": false,
    "is_sample": false,
    "first_seen": "2026-12-16",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "mungyeong_gosi-45490",
@@ -194,7 +194,7 @@
    "ongoing": false,
    "is_sample": false,
    "first_seen": "2026-12-16",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "mungyeong_news-220415",
@@ -234,7 +234,7 @@
    "ongoing": false,
    "is_sample": false,
    "first_seen": "2026-12-16",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "gyeongbuk_gosi-1658380",
@@ -274,7 +274,7 @@
    "ongoing": false,
    "is_sample": false,
    "first_seen": "2026-12-22",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "gov24-154300000141",
@@ -312,7 +312,7 @@
    "ongoing": true,
    "is_sample": false,
    "first_seen": "2026-12-20",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "gov24-154300000160",
@@ -350,7 +350,7 @@
    "ongoing": true,
    "is_sample": false,
    "first_seen": "2026-12-20",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "gov24-154300000133",
@@ -388,7 +388,7 @@
    "ongoing": true,
    "is_sample": false,
    "first_seen": "2026-12-20",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "gov24-154300005043",
@@ -427,7 +427,7 @@
    "ongoing": true,
    "is_sample": false,
    "first_seen": "2026-12-20",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "gov24-154300000061",
@@ -465,7 +465,7 @@
    "ongoing": true,
    "is_sample": false,
    "first_seen": "2026-12-20",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "gov24-174000000055",
@@ -504,7 +504,7 @@
    "ongoing": true,
    "is_sample": false,
    "first_seen": "2026-12-20",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "mafra-582643",
@@ -544,7 +544,7 @@
    "ongoing": false,
    "is_sample": false,
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "gov24-154300000022",
@@ -582,7 +582,7 @@
    "ongoing": true,
    "is_sample": false,
    "first_seen": "2026-12-20",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "gov24-154300000056",
@@ -621,7 +621,7 @@
    "ongoing": true,
    "is_sample": false,
    "first_seen": "2026-12-20",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "id": "gov24-154300000055",
@@ -660,7 +660,7 @@
    "ongoing": true,
    "is_sample": false,
    "first_seen": "2026-12-20",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   }
  ]
 }
