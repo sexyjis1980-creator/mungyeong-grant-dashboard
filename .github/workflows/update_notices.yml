@@ -39,7 +39,8 @@ jobs:
           BIZINFO_API_KEY: ${{ secrets.BIZINFO_API_KEY }}
         run: |
           pip install -r requirements.txt
-          python scripts/fetch_notices.py
+          # 수집이 35분을 넘기면 멈추고, 그때까지 끝난 기관의 결과로 화면을 갱신한다.
+          timeout 35m python -u scripts/fetch_notices.py || [ $? -eq 124 ]
           python scripts/filter_and_score.py
 
       - name: 변경된 데이터 커밋
