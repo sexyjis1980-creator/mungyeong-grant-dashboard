@@ -17,6 +17,7 @@ import os
 import re
 import sys
 import tempfile
+import threading
 import time
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -39,6 +40,9 @@ TODAY = datetime.now(KST).date()
 LOOKBACK_DAYS = 120      # 이보다 오래된 게시글은 (마감일이 남아 있지 않으면) 수집하지 않음
 REQUEST_DELAY = 0.3      # 기관 서버에 부담을 주지 않기 위한 요청 간격(초)
 BODY_LIMIT = 6000
+SOURCE_SECONDS = 8 * 60  # 한 기관에 쓸 수 있는 최대 시간. 넘으면 그때까지 읽은 것만 쓰고 다음 기관으로 간다.
+HANG_SECONDS = 60        # 제한 시간을 넘기고도 이만큼 더 응답이 없으면 그 기관을 포기한다.
+FAILURE_LIMIT = 4        # 상세 페이지가 이만큼 연달아 실패하면 그 기관의 나머지 본문은 포기한다.
 
 load_dotenv(ROOT / ".env")
 
@@ -71,14 +75,41 @@ def make_session() -> requests.Session:
 SESSION = make_session()
 
 
+class SourceTimeout(requests.Timeout):
+    """한 기관에 배정한 시간을 다 썼다."""
+
+
+deadline = float("inf")  # main()이 기관마다 새로 정한다
+
+
+def check_deadline() -> None:
+    if time.monotonic() > deadline:
+        raise SourceTimeout("기관별 제한 시간 초과")
+
+
+def read_body(response: requests.Response, limit: int | None = None) -> bytes | None:
+    """본문을 나눠 받으며 시간을 확인한다. timeout은 조금씩 계속 보내는 느린 서버를 막지 못하기 때문이다."""
+    data = bytearray()
+    for chunk in response.iter_content(8192):
+        data += chunk
+        if limit and len(data) > limit:
+            return None
+        check_deadline()
+    return bytes(data)
+
+
 def request(url: str, params: dict | None = None) -> requests.Response:
     last_error: Exception | None = None
     for attempt in range(3):
+        check_deadline()
         try:
             time.sleep(REQUEST_DELAY + attempt * 2)
-            response = SESSION.get(url, params=params, timeout=30)
+            response = SESSION.get(url, params=params, timeout=(10, 30), stream=True)
             response.raise_for_status()
+            response._content = read_body(response)  # .text와 .json()이 이 값을 쓴다
             return response
+        except SourceTimeout:
+            raise
         except requests.RequestException as error:
             last_error = error
             status = getattr(error.response, "status_code", None)
@@ -198,15 +229,11 @@ def download(url: str, referer: str) -> bytes:
     page_host, file_host = urlparse(referer).hostname or "", urlparse(url).hostname or ""
     if file_host not in (page_host, "eminwon.gbmg.go.kr"):
         return b""
+    check_deadline()
     time.sleep(REQUEST_DELAY)
-    with SESSION.get(url, headers={"Referer": referer}, timeout=60, stream=True) as response:
+    with SESSION.get(url, headers={"Referer": referer}, timeout=(10, 30), stream=True) as response:
         response.raise_for_status()
-        data = bytearray()
-        for chunk in response.iter_content(65536):
-            data += chunk
-            if len(data) > MAX_FILE_BYTES:
-                return b""
-        return bytes(data)
+        return read_body(response, MAX_FILE_BYTES) or b""
 
 
 def add_attachments(item: dict) -> None:
@@ -231,7 +258,11 @@ def add_attachments(item: dict) -> None:
 def add_bodies(items: list[dict], selector: str | None, parse=None) -> list[dict]:
     """제목만으로 명백히 무관한 글은 건너뛰고, 나머지만 상세 페이지 본문을 채운다."""
     kept = [item for item in items if is_recent(item)]
+    failures = 0
     for item in kept:
+        if failures >= FAILURE_LIMIT:
+            print("    상세 페이지가 연달아 실패해 나머지 본문은 건너뜀")
+            break
         if not is_detail_candidate(item["title"]):
             continue
         try:
@@ -242,7 +273,12 @@ def add_bodies(items: list[dict], selector: str | None, parse=None) -> list[dict
             if selector:
                 item["body"] = block_text(soup.select_one(selector)) or item["body"]
             add_attachments(item)
+            failures = 0
+        except SourceTimeout:
+            print("    제한 시간을 넘겨 나머지 본문은 건너뜀")
+            break
         except requests.RequestException as error:
+            failures += 1
             print(f"    상세 페이지 실패: {item['title'][:40]} ({type(error).__name__})")
     return kept
 
@@ -259,7 +295,15 @@ def collect_pages(load_page, pages: int, open_only: bool = False) -> list[dict]:
         except requests.HTTPError as error:
             if page > 1 and error.response.status_code == 404:  # 마지막 페이지를 지나면 404를 주는 곳이 있다
                 break
-            raise
+            if not items:
+                raise
+            print(f"    {page}쪽에서 HTTP {error.response.status_code}, 앞쪽 {len(items)}건만 사용")
+            break
+        except requests.RequestException as error:
+            if not items:
+                raise
+            print(f"    {page}쪽에서 {type(error).__name__}, 앞쪽 {len(items)}건만 사용")
+            break
         fresh = [row for row in rows if row["id"] not in items]
         items.update((row["id"], row) for row in fresh)
         if not fresh or not (open_only or any(is_recent(row) for row in fresh)):
@@ -613,6 +657,44 @@ SOURCES = {
 }
 
 
+def describe_error(error: Exception) -> str:
+    """화면에 보일 실패 이유. 주소에 인증키가 있을 수 있어 예외 문구는 쓰지 않는다."""
+    if not isinstance(error, requests.RequestException):
+        return str(error)[:120]
+    if error.response is not None:
+        return f"접속 실패 (HTTP {error.response.status_code})"
+    return f"접속 실패 ({type(error).__name__})"
+
+
+def run_source(fetch) -> list[dict]:
+    """한 기관을 별도 스레드에서 수집한다. 네트워크든 파일 해석이든 멈춰 버리면 기다리지 않고 포기한다."""
+    global deadline
+    deadline = time.monotonic() + SOURCE_SECONDS
+    result: dict = {}
+
+    def work() -> None:
+        try:
+            result["rows"] = fetch()
+        except Exception as error:
+            result["error"] = error
+
+    worker = threading.Thread(target=work, daemon=True)
+    worker.start()
+    worker.join(SOURCE_SECONDS + HANG_SECONDS)
+    if worker.is_alive():
+        raise RuntimeError("응답이 멈춰 수집을 중단함")
+    if "error" in result:
+        raise result["error"]
+    return result["rows"]
+
+
+def save_raw(statuses: list[dict], notices: list[dict]) -> None:
+    RAW_PATH.parent.mkdir(exist_ok=True)
+    RAW_PATH.write_text(json.dumps({
+        "fetched_at": datetime.now(KST).isoformat(timespec="seconds"),
+        "sources": statuses, "notices": notices}, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--only", help="쉼표로 구분한 출처 코드만 수집")
@@ -620,31 +702,31 @@ def main() -> int:
     names = selected.split(",") if selected else list(SOURCES)
 
     notices: list[dict] = []
-    statuses: list[dict] = []
-    for name in names:
+    # 중간에 강제로 중단돼도 끝난 기관의 결과는 쓸 수 있도록, 기관마다 저장하고 남은 기관은 실패로 적어 둔다.
+    statuses = [{"id": name, "name": SOURCES[name][0], "status": "error", "count": 0,
+                 "message": "시간 부족으로 수집하지 못함"} for name in names]
+    for position, name in enumerate(names):
         label, fetch = SOURCES[name]
+        started = time.monotonic()
         if name == "gov24" and not os.getenv("DATA_GO_KR_API_KEY", "").strip():
-            statuses.append({"id": name, "name": label, "status": "skipped", "count": 0,
-                             "message": "API 키 미설정"})
+            statuses[position].update(status="skipped", message="API 키 미설정")
+            save_raw(statuses, notices)
             print(f"- {label}: 건너뜀 (DATA_GO_KR_API_KEY 미설정)")
             continue
         try:
-            rows = fetch()
+            rows = run_source(fetch)
             # 정상 게시판이 0건인 경우는 거의 없다. 사이트 개편으로 해석에 실패한 것으로 본다.
             if not rows and name not in ("gbfood", "gepa", "welchon"):
                 raise RuntimeError("공고를 한 건도 읽지 못함 (사이트 구조 변경 가능성)")
             notices.extend(rows)
-            statuses.append({"id": name, "name": label, "status": "ok", "count": len(rows), "message": ""})
-            print(f"- {label}: {len(rows)}건")
+            statuses[position].update(status="ok", count=len(rows), message="")
+            print(f"- {label}: {len(rows)}건 ({time.monotonic() - started:.0f}초)")
         except Exception as error:  # 한 기관의 장애가 전체 갱신을 막지 않도록 출처 단위로 격리
-            message = "접속 실패" if isinstance(error, requests.RequestException) else str(error)[:120]
-            statuses.append({"id": name, "name": label, "status": "error", "count": 0, "message": message})
-            print(f"- {label}: 실패 - {type(error).__name__}: {message}")
+            message = describe_error(error)
+            statuses[position].update(message=message)
+            print(f"- {label}: 실패 - {type(error).__name__}: {message} ({time.monotonic() - started:.0f}초)")
+        save_raw(statuses, notices)
 
-    RAW_PATH.parent.mkdir(exist_ok=True)
-    RAW_PATH.write_text(json.dumps({
-        "fetched_at": datetime.now(KST).isoformat(timespec="seconds"),
-        "sources": statuses, "notices": notices}, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"원본 {len(notices)}건 저장: {RAW_PATH}")
     if not any(status["status"] == "ok" for status in statuses):
         print("모든 출처 수집에 실패했습니다.")
@@ -654,4 +736,6 @@ def main() -> int:
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
-    sys.exit(main())
+    code = main()
+    sys.stdout.flush()
+    os._exit(code)  # 멈춘 스레드가 남아 있어도 바로 끝낸다
