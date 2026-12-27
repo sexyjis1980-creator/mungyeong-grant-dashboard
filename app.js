@@ -307,16 +307,22 @@ function renderMeta() {
   $("updated").textContent = `${time.format(generated)} 갱신`;
 
   const failed = meta.sources.filter((source) => source.status === "error");
+  const partial = meta.sources.filter((source) => source.status === "partial");
   const stale = (Date.now() - generated) / 3600000 > 48;
   if (meta.is_sample) showBanner("지금 보이는 공고는 화면 확인용 샘플이며 실제 공고가 아닙니다.");
   else if (stale) showBanner("48시간 넘게 갱신되지 않았습니다. GitHub의 Actions 탭에서 자동 수집 결과를 확인하세요.");
-  else if (failed.length) {
-    showBanner(`${failed.map((source) => source.name).join(", ")} 수집에 실패했습니다. 이 기관의 새 공고는 빠져 있을 수 있습니다.`);
+  else if (failed.length || partial.length) {
+    const names = (sources) => sources.map((source) => source.name).join(", ");
+    showBanner([
+      failed.length ? `수집 실패: ${names(failed)}.` : "",
+      partial.length ? `일부만 수집: ${names(partial)}.` : "",
+      "이 기관의 공고는 빠진 것이 있을 수 있습니다.",
+    ].filter(Boolean).join(" "));
   }
-  const label = { ok: (s) => `${s.count}건`, error: (s) => `실패: ${s.message}`, skipped: (s) => s.message };
+  const label = { ok: (s) => `${s.count}건`, partial: (s) => `일부만 수집: ${s.count}건 (${s.message})`, error: (s) => `실패: ${s.message}`, skipped: (s) => s.message };
   $("sources").replaceChildren(...meta.sources.map((source) => el("li", { class: "flex justify-between gap-4" },
     el("span", {}, source.name),
-    el("span", { class: source.status === "error" ? "text-right text-red-800" : "text-right text-slate-600" },
+    el("span", { class: ["error", "partial"].includes(source.status) ? "text-right text-red-800" : "text-right text-slate-600" },
       label[source.status](source)))));
 }
 
