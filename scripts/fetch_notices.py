@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import html
+import io
 import json
 import os
 import re
@@ -19,9 +20,11 @@ import sys
 import tempfile
 import threading
 import time
+import zipfile
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import parse_qs, quote, unquote_plus, urlencode, urljoin, urlparse
+from xml.etree import ElementTree
 
 import certifi
 import requests
@@ -40,6 +43,7 @@ TODAY = datetime.now(KST).date()
 LOOKBACK_DAYS = 120      # 이보다 오래된 게시글은 (마감일이 남아 있지 않으면) 수집하지 않음
 REQUEST_DELAY = 0.3      # 기관 서버에 부담을 주지 않기 위한 요청 간격(초)
 SLOW_HOSTS = {"www.bizinfo.go.kr": 1.5}  # 짧은 시간에 60번쯤 요청하면 접속을 막는 곳은 더 천천히 읽는다
+BIZINFO_BODY_DAYS = 30   # 기업마당은 최근 며칠 안에 올라온 공고의 본문을 읽을지
 BODY_LIMIT = 6000
 SOURCE_SECONDS = 8 * 60  # 한 기관에 쓸 수 있는 최대 시간. 넘으면 그때까지 읽은 것만 쓰고 다음 기관으로 간다.
 HANG_SECONDS = 60        # 제한 시간을 넘기고도 이만큼 더 응답이 없으면 그 기관을 포기한다.
@@ -267,7 +271,7 @@ def add_attachments(item: dict) -> None:
     item["attachment_text"] = "\n".join(texts)
 
 
-def add_bodies(items: list[dict], selector: str | None, parse=None) -> list[dict]:
+def add_bodies(items: list[dict], selector: str | None, parse=None, wanted=None) -> list[dict]:
     """제목만으로 명백히 무관한 글은 건너뛰고, 나머지만 상세 페이지 본문을 채운다."""
     kept = [item for item in items if is_recent(item)]
     failures = 0
@@ -276,7 +280,7 @@ def add_bodies(items: list[dict], selector: str | None, parse=None) -> list[dict
             print("    상세 페이지가 연달아 실패해 나머지 본문은 건너뜀")
             mark_partial("본문을 다 읽지 못함")
             break
-        if not is_detail_candidate(item["title"]):
+        if not is_detail_candidate(item["title"]) or (wanted and not wanted(item)):
             continue
         try:
             soup = get_soup(item["url"])
@@ -570,7 +574,7 @@ def fetch_mss() -> list[dict]:
     return add_bodies(collect_pages(load, 4), None, parse)
 
 
-# --------------------------------------------------------------------------- 기업마당 (API → 웹 목록)
+# --------------------------------------------------------------------------- 기업마당 (API → 엑셀 목록 → 웹 목록)
 
 BIZINFO = "https://www.bizinfo.go.kr"
 
@@ -582,8 +586,41 @@ def fetch_bizinfo() -> list[dict]:
             return fetch_bizinfo_api(key)
         except (requests.RequestException, ValueError) as error:
             # 예외 문구에는 인증키가 든 주소가 포함될 수 있어 종류만 남긴다.
-            print(f"    기업마당 API 실패({type(error).__name__}) → 웹 목록으로 대체")
-    return fetch_bizinfo_web()
+            print(f"    기업마당 API 실패({type(error).__name__}) → 엑셀 목록으로 대체")
+    try:
+        items = fetch_bizinfo_excel()
+    except (requests.RequestException, ValueError) as error:
+        print(f"    기업마당 엑셀 실패({type(error).__name__}) → 웹 목록으로 대체")
+        items = fetch_bizinfo_web()
+
+    # 본문까지 모두 읽으면 100번이 넘어 접속이 막힌다. 최근 공고, 이미 고른 공고, 제목만으로 맞는 공고만 읽는다.
+    recent = (TODAY - timedelta(days=BIZINFO_BODY_DAYS)).isoformat()
+    selected = selected_ids()
+
+    def wanted(item: dict) -> bool:
+        return (item["posted_date"] or "9999") >= recent or item["id"] in selected or process(item)[0] is not None
+
+    def parse(soup: BeautifulSoup, item: dict) -> None:
+        """엑셀은 '예산 소진시까지'도 12월 31일로 적으므로 상세 페이지의 신청기간으로 바로잡는다."""
+        for label in soup.select("span.s_title"):
+            if clean(label.get_text()) == "신청기간":
+                text = clean(label.parent.get_text()).removeprefix("신청기간").strip()
+                start, end = period(text)
+                if end:
+                    item.update(start_date=start, end_date=end, ongoing=False)
+                elif text:
+                    item.update(start_date=start, end_date=None, ongoing="추후" not in text)
+                return
+    return add_bodies(items, ".view_cont", parse, wanted)
+
+
+def selected_ids() -> set[str]:
+    """지금 대시보드에 올라 있는 공고. 본문을 다시 읽지 않으면 정보 부족으로 빠질 수 있다."""
+    try:
+        data = json.loads((ROOT / "data" / "notices.json").read_text(encoding="utf-8"))
+        return {item["id"] for item in data["notices"]}
+    except (OSError, ValueError, KeyError):
+        return set()
 
 
 def fetch_bizinfo_api(key: str) -> list[dict]:
@@ -620,10 +657,41 @@ def fetch_bizinfo_api(key: str) -> list[dict]:
     return items
 
 
+def read_xlsx(data: bytes) -> list[dict]:
+    """첫 줄이 제목인 엑셀 첫 시트를 {열 제목: 값} 목록으로 읽는다. 셀에 글자가 바로 들어 있는 형식만 다룬다."""
+    space = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
+    try:
+        sheet = ElementTree.fromstring(zipfile.ZipFile(io.BytesIO(data)).read("xl/worksheets/sheet1.xml"))
+    except (zipfile.BadZipFile, KeyError, ElementTree.ParseError):
+        raise ValueError("엑셀 파일을 읽지 못함") from None
+    rows = [{re.sub(r"\d", "", cell.get("r", "")): "".join(cell.itertext()) for cell in row.iter(f"{space}c")}
+            for row in sheet.iter(f"{space}row")]
+    header = rows[0] if rows else {}
+    return [{name: clean(row.get(column)) for column, name in header.items()} for row in rows[1:]]
+
+
+def fetch_bizinfo_excel() -> list[dict]:
+    """목록 화면의 '엑셀 다운로드'. 접수 중인 공고 전체를 한 번에 받아, 접속이 막힐 만큼 여러 번 요청하지 않는다."""
+    items = []
+    for row in read_xlsx(request(f"{BIZINFO}/sii/siia/selectSIIA200ExcelDownload.do", {"schEndAt": "N"}).content):
+        pid = re.search(r"pblancId=(\w+)", row.get("공고상세URL", ""))
+        if not pid or not row.get("공고명"):
+            continue
+        dates = [(find_dates(row.get(name)) or [None])[0] for name in ("신청시작일자", "신청종료일자", "등록일자")]
+        items.append(notice("bizinfo", pid[1], row["공고명"],
+                            f"{BIZINFO}/sii/siia/selectSIIA200Detail.do?pblancId={pid[1]}",
+                            row.get("소관부처", ""), department=row.get("사업수행기관", ""), posted_date=dates[2],
+                            start_date=dates[0], end_date=dates[1],
+                            ongoing=not dates[1]))  # 접수 중인 공고만 받으므로 마감일이 없으면 상시·소진시까지다
+    if not items:
+        raise ValueError("엑셀 목록에 공고가 없음")
+    return items
+
+
 def fetch_bizinfo_web() -> list[dict]:
     def load(page: int) -> list[dict]:
         rows = []
-        soup = get_soup(f"{BIZINFO}/sii/siia/selectSIIA200View.do", {"schEndAt": "N", "rows": 100, "cpage": page})
+        soup = get_soup(f"{BIZINFO}/sii/siia/selectSIIA200View.do", {"schEndAt": "N", "cpage": page})
         for tr in soup.select("tbody tr"):
             link = tr.select_one("a[href*='pblancId=']")
             cells = [clean(td.get_text()) for td in tr.find_all("td")]
@@ -639,8 +707,7 @@ def fetch_bizinfo_web() -> list[dict]:
         if not rows and "등록된 게시물이 없습니다" not in soup.get_text():
             raise requests.RequestException("기업마당 목록이 비정상")
         return rows
-    # 100건씩이면 11쪽 안팎이다. 사이트가 rows를 무시하고 15건씩 줘도 끝까지 읽도록 넉넉히 둔다.
-    return add_bodies(collect_pages(load, 120, open_only=True), ".view_cont")
+    return collect_pages(load, 120, open_only=True)
 
 
 # --------------------------------------------------------------------------- 공공데이터포털 (보조금24)
