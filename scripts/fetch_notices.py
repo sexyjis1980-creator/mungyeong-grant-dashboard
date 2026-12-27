@@ -39,9 +39,12 @@ TODAY = datetime.now(KST).date()
 
 LOOKBACK_DAYS = 120      # 이보다 오래된 게시글은 (마감일이 남아 있지 않으면) 수집하지 않음
 REQUEST_DELAY = 0.3      # 기관 서버에 부담을 주지 않기 위한 요청 간격(초)
+SLOW_HOSTS = {"www.bizinfo.go.kr": 1.5}  # 짧은 시간에 60번쯤 요청하면 접속을 막는 곳은 더 천천히 읽는다
 BODY_LIMIT = 6000
 SOURCE_SECONDS = 8 * 60  # 한 기관에 쓸 수 있는 최대 시간. 넘으면 그때까지 읽은 것만 쓰고 다음 기관으로 간다.
 HANG_SECONDS = 60        # 제한 시간을 넘기고도 이만큼 더 응답이 없으면 그 기관을 포기한다.
+PAGE_RETRY_WAITS = (20, 40)  # 목록이 중간에 끊기면 이만큼(초) 쉬었다가 같은 쪽을 다시 읽는다.
+BODY_RESERVE = 180       # 남은 시간이 이보다 적으면 본문 읽을 시간을 남기려고 목록을 다시 읽지 않는다.
 FAILURE_LIMIT = 4        # 상세 페이지가 이만큼 연달아 실패하면 그 기관의 나머지 본문은 포기한다.
 
 load_dotenv(ROOT / ".env")
@@ -79,7 +82,12 @@ class SourceTimeout(requests.Timeout):
     """한 기관에 배정한 시간을 다 썼다."""
 
 
-deadline = float("inf")  # main()이 기관마다 새로 정한다
+deadline = float("inf")  # run_source()가 기관마다 새로 정한다
+progress = threading.local()  # 수집 스레드마다 '다 읽지 못한 이유'를 따로 적는다
+
+
+def mark_partial(reason: str) -> None:
+    progress.partial = getattr(progress, "partial", None) or reason
 
 
 def check_deadline() -> None:
@@ -98,12 +106,16 @@ def read_body(response: requests.Response, limit: int | None = None) -> bytes | 
     return bytes(data)
 
 
+def polite_delay(url: str) -> float:
+    return SLOW_HOSTS.get(urlparse(url).hostname or "", REQUEST_DELAY)
+
+
 def request(url: str, params: dict | None = None) -> requests.Response:
     last_error: Exception | None = None
     for attempt in range(3):
         check_deadline()
         try:
-            time.sleep(REQUEST_DELAY + attempt * 2)
+            time.sleep(polite_delay(url) + attempt * 2)
             response = SESSION.get(url, params=params, timeout=(10, 30), stream=True)
             response.raise_for_status()
             response._content = read_body(response)  # .text와 .json()이 이 값을 쓴다
@@ -230,7 +242,7 @@ def download(url: str, referer: str) -> bytes:
     if file_host not in (page_host, "eminwon.gbmg.go.kr"):
         return b""
     check_deadline()
-    time.sleep(REQUEST_DELAY)
+    time.sleep(polite_delay(url))
     with SESSION.get(url, headers={"Referer": referer}, timeout=(10, 30), stream=True) as response:
         response.raise_for_status()
         return read_body(response, MAX_FILE_BYTES) or b""
@@ -262,6 +274,7 @@ def add_bodies(items: list[dict], selector: str | None, parse=None) -> list[dict
     for item in kept:
         if failures >= FAILURE_LIMIT:
             print("    상세 페이지가 연달아 실패해 나머지 본문은 건너뜀")
+            mark_partial("본문을 다 읽지 못함")
             break
         if not is_detail_candidate(item["title"]):
             continue
@@ -276,11 +289,28 @@ def add_bodies(items: list[dict], selector: str | None, parse=None) -> list[dict
             failures = 0
         except SourceTimeout:
             print("    제한 시간을 넘겨 나머지 본문은 건너뜀")
+            mark_partial("본문을 다 읽지 못함")
             break
         except requests.RequestException as error:
             failures += 1
             print(f"    상세 페이지 실패: {item['title'][:40]} ({type(error).__name__})")
     return kept
+
+
+def load_with_retry(load_page, page: int) -> list[dict]:
+    """앞쪽을 잘 읽다가 끊긴 경우, 잠시 쉬었다가 같은 쪽을 다시 읽는다."""
+    for wait in PAGE_RETRY_WAITS:
+        try:
+            return load_page(page)
+        except SourceTimeout:
+            raise
+        except requests.RequestException as error:
+            status = getattr(error.response, "status_code", None)
+            if page == 1 or status == 404 or deadline - time.monotonic() < wait + BODY_RESERVE:
+                raise
+            print(f"    {page}쪽에서 {type(error).__name__}, {wait}초 뒤 다시 시도")
+            time.sleep(wait)
+    return load_page(page)
 
 
 def collect_pages(load_page, pages: int, open_only: bool = False) -> list[dict]:
@@ -291,18 +321,20 @@ def collect_pages(load_page, pages: int, open_only: bool = False) -> list[dict]:
     items: dict[str, dict] = {}
     for page in range(1, pages + 1):
         try:
-            rows = load_page(page)
+            rows = load_with_retry(load_page, page)
         except requests.HTTPError as error:
             if page > 1 and error.response.status_code == 404:  # 마지막 페이지를 지나면 404를 주는 곳이 있다
                 break
             if not items:
                 raise
             print(f"    {page}쪽에서 HTTP {error.response.status_code}, 앞쪽 {len(items)}건만 사용")
+            mark_partial("목록을 읽다가 끊김")
             break
         except requests.RequestException as error:
             if not items:
                 raise
             print(f"    {page}쪽에서 {type(error).__name__}, 앞쪽 {len(items)}건만 사용")
+            mark_partial("목록을 읽다가 끊김")
             break
         fresh = [row for row in rows if row["id"] not in items]
         items.update((row["id"], row) for row in fresh)
@@ -591,7 +623,7 @@ def fetch_bizinfo_api(key: str) -> list[dict]:
 def fetch_bizinfo_web() -> list[dict]:
     def load(page: int) -> list[dict]:
         rows = []
-        soup = get_soup(f"{BIZINFO}/sii/siia/selectSIIA200View.do", {"schEndAt": "N", "cpage": page})
+        soup = get_soup(f"{BIZINFO}/sii/siia/selectSIIA200View.do", {"schEndAt": "N", "rows": 100, "cpage": page})
         for tr in soup.select("tbody tr"):
             link = tr.select_one("a[href*='pblancId=']")
             cells = [clean(td.get_text()) for td in tr.find_all("td")]
@@ -603,7 +635,11 @@ def fetch_bizinfo_web() -> list[dict]:
                                f"{BIZINFO}/sii/siia/selectSIIA200Detail.do?pblancId={pid}",
                                cells[4], department=cells[5], posted_date=(find_dates(cells[6]) or [None])[0],
                                start_date=start, end_date=end, ongoing=is_ongoing(cells[3])))
+        # 마지막 쪽을 지나면 안내 문구가 나온다. 문구도 공고도 없으면 목록의 끝이 아니라 오류 화면이다.
+        if not rows and "등록된 게시물이 없습니다" not in soup.get_text():
+            raise requests.RequestException("기업마당 목록이 비정상")
         return rows
+    # 100건씩이면 11쪽 안팎이다. 사이트가 rows를 무시하고 15건씩 줘도 끝까지 읽도록 넉넉히 둔다.
     return add_bodies(collect_pages(load, 120, open_only=True), ".view_cont")
 
 
@@ -666,8 +702,8 @@ def describe_error(error: Exception) -> str:
     return f"접속 실패 ({type(error).__name__})"
 
 
-def run_source(fetch) -> list[dict]:
-    """한 기관을 별도 스레드에서 수집한다. 네트워크든 파일 해석이든 멈춰 버리면 기다리지 않고 포기한다."""
+def run_source(fetch) -> tuple[list[dict], str | None]:
+    """한 기관을 별도 스레드에서 수집해 (공고, 다 읽지 못한 이유)를 돌려준다. 네트워크든 파일 해석이든 멈춰 버리면 기다리지 않고 포기한다."""
     global deadline
     deadline = time.monotonic() + SOURCE_SECONDS
     result: dict = {}
@@ -675,6 +711,7 @@ def run_source(fetch) -> list[dict]:
     def work() -> None:
         try:
             result["rows"] = fetch()
+            result["partial"] = getattr(progress, "partial", None)
         except Exception as error:
             result["error"] = error
 
@@ -685,7 +722,7 @@ def run_source(fetch) -> list[dict]:
         raise RuntimeError("응답이 멈춰 수집을 중단함")
     if "error" in result:
         raise result["error"]
-    return result["rows"]
+    return result["rows"], result["partial"]
 
 
 def save_raw(statuses: list[dict], notices: list[dict]) -> None:
@@ -714,13 +751,13 @@ def main() -> int:
             print(f"- {label}: 건너뜀 (DATA_GO_KR_API_KEY 미설정)")
             continue
         try:
-            rows = run_source(fetch)
+            rows, partial = run_source(fetch)
             # 정상 게시판이 0건인 경우는 거의 없다. 사이트 개편으로 해석에 실패한 것으로 본다.
             if not rows and name not in ("gbfood", "gepa", "welchon"):
                 raise RuntimeError("공고를 한 건도 읽지 못함 (사이트 구조 변경 가능성)")
             notices.extend(rows)
-            statuses[position].update(status="ok", count=len(rows), message="")
-            print(f"- {label}: {len(rows)}건 ({time.monotonic() - started:.0f}초)")
+            statuses[position].update(status="partial" if partial else "ok", count=len(rows), message=partial or "")
+            print(f"- {label}: {len(rows)}건{f' (일부만: {partial})' if partial else ''} ({time.monotonic() - started:.0f}초)")
         except Exception as error:  # 한 기관의 장애가 전체 갱신을 막지 않도록 출처 단위로 격리
             message = describe_error(error)
             statuses[position].update(message=message)
@@ -728,7 +765,7 @@ def main() -> int:
         save_raw(statuses, notices)
 
     print(f"원본 {len(notices)}건 저장: {RAW_PATH}")
-    if not any(status["status"] == "ok" for status in statuses):
+    if not any(status["status"] in ("ok", "partial") for status in statuses):
         print("모든 출처 수집에 실패했습니다.")
         return 1
     return 0
