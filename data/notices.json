@@ -1,8 +1,8 @@
 {
  "meta": {
-  "generated_at": "2026-12-27T12:16:51+09:00",
+  "generated_at": "2026-12-27T12:33:09+09:00",
   "is_sample": false,
-  "collected_count": 2327,
+  "collected_count": 1499,
   "notice_count": 14,
   "sources": [
    {
@@ -11,7 +11,7 @@
     "status": "ok",
     "count": 396,
     "message": "",
-    "last_success": "2026-12-27T12:16:51+09:00"
+    "last_success": "2026-12-27T12:33:09+09:00"
    },
    {
     "id": "mungyeong_news",
@@ -19,14 +19,14 @@
     "status": "ok",
     "count": 93,
     "message": "",
-    "last_success": "2026-12-27T12:16:51+09:00"
+    "last_success": "2026-12-27T12:33:09+09:00"
    },
    {
     "id": "gyeongbuk_gosi",
     "name": "경상북도청 고시·공고",
-    "status": "ok",
-    "count": 150,
-    "message": "",
+    "status": "error",
+    "count": 0,
+    "message": "접속 실패 (ConnectTimeout)",
     "last_success": "2026-12-27T12:16:51+09:00"
    },
    {
@@ -35,7 +35,7 @@
     "status": "ok",
     "count": 8,
     "message": "",
-    "last_success": "2026-12-27T12:16:51+09:00"
+    "last_success": "2026-12-27T12:33:09+09:00"
    },
    {
     "id": "gepa",
@@ -43,14 +43,14 @@
     "status": "ok",
     "count": 2,
     "message": "",
-    "last_success": "2026-12-27T12:16:51+09:00"
+    "last_success": "2026-12-27T12:33:09+09:00"
    },
    {
     "id": "mafra",
     "name": "농림축산식품부",
-    "status": "ok",
-    "count": 80,
-    "message": "",
+    "status": "error",
+    "count": 0,
+    "message": "접속 실패 (ConnectTimeout)",
     "last_success": "2026-12-27T12:16:51+09:00"
    },
    {
@@ -59,14 +59,14 @@
     "status": "ok",
     "count": 0,
     "message": "",
-    "last_success": "2026-12-27T12:16:51+09:00"
+    "last_success": "2026-12-27T12:33:09+09:00"
    },
    {
     "id": "mcst",
     "name": "문화체육관광부",
-    "status": "ok",
-    "count": 40,
-    "message": "",
+    "status": "error",
+    "count": 0,
+    "message": "접속 실패 (ConnectTimeout)",
     "last_success": "2026-12-27T12:16:51+09:00"
    },
    {
@@ -75,30 +75,30 @@
     "status": "ok",
     "count": 3,
     "message": "",
-    "last_success": "2026-12-27T12:16:51+09:00"
+    "last_success": "2026-12-27T12:33:09+09:00"
    },
    {
     "id": "mois",
     "name": "행정안전부",
-    "status": "ok",
-    "count": 80,
-    "message": "",
+    "status": "error",
+    "count": 0,
+    "message": "접속 실패 (ConnectTimeout)",
     "last_success": "2026-12-27T12:16:51+09:00"
    },
    {
     "id": "mss",
     "name": "중소벤처기업부",
-    "status": "ok",
-    "count": 29,
-    "message": "",
+    "status": "error",
+    "count": 0,
+    "message": "접속 실패 (ConnectTimeout)",
     "last_success": "2026-12-27T12:16:51+09:00"
    },
    {
     "id": "bizinfo",
     "name": "기업마당",
-    "status": "partial",
-    "count": 449,
-    "message": "목록을 읽다가 끊김",
+    "status": "error",
+    "count": 0,
+    "message": "접속 실패 (ConnectTimeout)",
     "last_success": "2026-12-27T08:28:40+09:00"
    },
    {
@@ -107,7 +107,7 @@
     "status": "ok",
     "count": 997,
     "message": "",
-    "last_success": "2026-12-27T12:16:51+09:00"
+    "last_success": "2026-12-27T12:33:09+09:00"
    }
   ]
  },
@@ -183,9 +183,7 @@
    "support": "문경돌리네습지의 생태자원 보전 사업 - 교육 및 습지 네트워크 사업",
    "how_to_apply": "방문접수 또는 우편 접수 (전자우편 접수 포함) ※ 단, 접수마감일 근무기간 내(18:00까지) 도착분에 한함",
    "amount": "1억 7,500만원",
-   "attachments": [
-    "2027년 람사르습지도시 인증프로그램 지원사업 사업수행 단체 모집공고.hwpx"
-   ],
+   "attachments": [],
    "deadline_from_file": false,
    "contact": "054-550-6845",
    "posted_date": "2026-12-07",
