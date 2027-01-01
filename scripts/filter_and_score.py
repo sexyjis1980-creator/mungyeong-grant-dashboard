@@ -25,6 +25,8 @@ MIN_SCORE = 35              # 이 점수 미만은 대시보드에 싣지 않음
 KEEP_CLOSED_DAYS = 30       # 마감된 공고를 참고용으로 남겨두는 기간
 KEEP_UNDATED_DAYS = 30      # 마감일을 알 수 없는 공고를 게시일로부터 남겨두는 기간
 KEEP_UNSEEN_DAYS = 14       # 상시 공고가 출처 목록에서 사라진 뒤 남겨두는 기간
+CARRY_HOURS = 36            # 접속에 실패해도 이 시간 안에 다른 쪽(GitHub/마을 PC)이 읽었으면 정상으로 본다
+STALE_HOURS = 48            # 이 시간 넘게 수집되지 않은 기관은 실패로 표시한다
 
 REGION_POINTS = {1: 40, 2: 25, 3: 15, 0: 0}
 REGION_NAMES = {1: "문경시", 2: "경상북도", 3: "중앙부처·전국", 0: "기타"}
@@ -427,6 +429,33 @@ def deduplicate(items: list[dict]) -> list[dict]:
     return list(kept.values())
 
 
+def merge_sources(raw_data: dict, previous: dict) -> list[dict]:
+    """GitHub와 마을 PC가 나눠 수집하므로, 이번에 못 읽은 기관은 다른 쪽이 최근에 읽은 결과를 이어받는다."""
+    now = datetime.fromisoformat(raw_data["fetched_at"])
+    before = {row["id"]: row for row in previous.get("meta", {}).get("sources", []) if row["id"] != "sample"}
+
+    def hours_since_success(row: dict) -> float:
+        stamp = row.get("last_success")
+        return (now - datetime.fromisoformat(stamp)).total_seconds() / 3600 if stamp else float("inf")
+
+    merged = {}
+    for row in raw_data["sources"]:
+        old = before.get(row["id"], {})
+        if row["status"] == "error" and old.get("status") == "ok" and hours_since_success(old) <= CARRY_HOURS:
+            merged[row["id"]] = old
+        else:
+            last = raw_data["fetched_at"] if row["status"] == "ok" else old.get("last_success")
+            merged[row["id"]] = {**row, "last_success": last}
+    if not raw_data.get("only"):
+        return list(merged.values())
+    for key, old in before.items():  # 일부 기관만 수집했으면 나머지 기관의 상태는 그대로 둔다
+        if key not in merged and old["status"] == "ok" and hours_since_success(old) > STALE_HOURS:
+            old = {**old, "status": "error", "message": "이틀 넘게 수집되지 않음"}
+        merged.setdefault(key, old)
+    order = list(before)
+    return sorted(merged.values(), key=lambda row: order.index(row["id"]) if row["id"] in order else len(order))
+
+
 def build(raw_data: dict, previous: dict, today: date) -> tuple[dict, dict[str, int]]:
     """이번 수집분과 기존 공고를 합친다.
 
@@ -453,12 +482,10 @@ def build(raw_data: dict, previous: dict, today: date) -> tuple[dict, dict[str, 
     notices = deduplicate([item for item in merged.values() if is_active(item, today)])
     notices.sort(key=lambda x: (-x["relevance_score"], x["end_date"] or "9999", x["title"]))
 
-    last_ok = {row["id"]: row.get("last_success") for row in previous.get("meta", {}).get("sources", [])}
-    sources = [{**row, "last_success": raw_data["fetched_at"] if row["status"] == "ok" else last_ok.get(row["id"])}
-               for row in raw_data["sources"]]
+    sources = merge_sources(raw_data, previous)
     return {
         "meta": {"generated_at": raw_data["fetched_at"], "is_sample": bool(raw_data.get("is_sample")),
-                 "collected_count": len(raw_data["notices"]), "notice_count": len(notices), "sources": sources},
+                 "collected_count": sum(row["count"] for row in sources), "notice_count": len(notices), "sources": sources},
         "notices": notices,
     }, excluded
 

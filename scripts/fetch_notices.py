@@ -792,11 +792,11 @@ def run_source(fetch) -> tuple[list[dict], str | None]:
     return result["rows"], result["partial"]
 
 
-def save_raw(statuses: list[dict], notices: list[dict]) -> None:
+def save_raw(statuses: list[dict], notices: list[dict], only: bool) -> None:
     RAW_PATH.parent.mkdir(exist_ok=True)
     RAW_PATH.write_text(json.dumps({
         "fetched_at": datetime.now(KST).isoformat(timespec="seconds"),
-        "sources": statuses, "notices": notices}, ensure_ascii=False, indent=1), encoding="utf-8")
+        "only": only, "sources": statuses, "notices": notices}, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
 def main() -> int:
@@ -814,7 +814,7 @@ def main() -> int:
         started = time.monotonic()
         if name == "gov24" and not os.getenv("DATA_GO_KR_API_KEY", "").strip():
             statuses[position].update(status="skipped", message="API 키 미설정")
-            save_raw(statuses, notices)
+            save_raw(statuses, notices, bool(selected))
             print(f"- {label}: 건너뜀 (DATA_GO_KR_API_KEY 미설정)")
             continue
         try:
@@ -829,7 +829,7 @@ def main() -> int:
             message = describe_error(error)
             statuses[position].update(message=message)
             print(f"- {label}: 실패 - {type(error).__name__}: {message} ({time.monotonic() - started:.0f}초)")
-        save_raw(statuses, notices)
+        save_raw(statuses, notices, bool(selected))
 
     print(f"원본 {len(notices)}건 저장: {RAW_PATH}")
     if not any(status["status"] in ("ok", "partial") for status in statuses):
