@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generated_at": "2027-01-02T08:29:02+09:00",
+  "generated_at": "2027-01-02T10:03:07+09:00",
   "is_sample": false,
   "collected_count": 2102,
   "notice_count": 16,
@@ -27,7 +27,7 @@
     "status": "ok",
     "count": 150,
     "message": "",
-    "last_success": "2027-01-02T08:29:02+09:00"
+    "last_success": "2027-01-02T10:03:07+09:00"
    },
    {
     "id": "gbfood",
@@ -51,7 +51,7 @@
     "status": "ok",
     "count": 80,
     "message": "",
-    "last_success": "2027-01-02T08:29:02+09:00"
+    "last_success": "2027-01-02T10:03:07+09:00"
    },
    {
     "id": "welchon",
@@ -67,7 +67,7 @@
     "status": "ok",
     "count": 40,
     "message": "",
-    "last_success": "2027-01-02T08:29:02+09:00"
+    "last_success": "2027-01-02T10:03:07+09:00"
    },
    {
     "id": "touraz",
@@ -83,7 +83,7 @@
     "status": "ok",
     "count": 80,
     "message": "",
-    "last_success": "2027-01-02T08:29:02+09:00"
+    "last_success": "2027-01-02T10:03:07+09:00"
    },
    {
     "id": "mss",
@@ -91,7 +91,7 @@
     "status": "ok",
     "count": 30,
     "message": "",
-    "last_success": "2027-01-02T08:29:02+09:00"
+    "last_success": "2027-01-02T10:03:07+09:00"
    },
    {
     "id": "bizinfo",
@@ -99,7 +99,7 @@
     "status": "ok",
     "count": 238,
     "message": "",
-    "last_success": "2027-01-02T08:29:02+09:00"
+    "last_success": "2027-01-02T10:03:07+09:00"
    },
    {
     "id": "gov24",
